@@ -1,7 +1,8 @@
 //! Renders `uphill rules`: the rules of a project's categories as Markdown, for an agent to follow
-//! while it writes code. Each metric's `description` is its rule, and its default target and
-//! patterns from the baseline file follow it. A metric without a description has no entry. Categories and metrics keep the composed order of
-//! the configuration and its packs.
+//! while it writes code. Each metric's `description` is its rule, and its default target follows
+//! it. Item patterns name the project's own files and exports, which the report and the baseline
+//! file already show, so the rules leave them out. A metric without a description has no entry.
+//! Categories and metrics keep the composed order of the configuration and its packs.
 //!
 //! The rules file, `.agents/uphill/rules.md`, holds the same Markdown, and the project's AGENTS.md
 //! @-mentions it, so agents that read AGENTS.md load every rule with the rest of their guidance.
@@ -75,7 +76,7 @@ pub fn markdown(categories: &[&Category]) -> String {
     out
 }
 
-/// Returns a metric's list entry: its description, then its targets, or `None` without a
+/// Returns a metric's list entry: its description, then its default target, or `None` without a
 /// description.
 fn entry(metric: &Metric) -> Option<String> {
     let bound = match metric.better {
@@ -86,13 +87,6 @@ fn entry(metric: &Metric) -> Option<String> {
     let mut parts = vec![metric.description.as_deref()?.trim().to_owned()];
     if let Some(target) = metric.target {
         parts.push(format!("At {bound} {}.", format::value(target)));
-    }
-    for pattern in &metric.targets {
-        parts.push(format!(
-            "`{}`: at {bound} {}.",
-            pattern.pattern,
-            format::value(pattern.target)
-        ));
     }
 
     Some(format!("- {}", parts.join(" ")))

@@ -114,7 +114,7 @@ $ uphill init
 
 ### `uphill rules`
 
-Prints each metric's rule as Markdown, for an agent to read before it writes code. Each entry is the metric's [`description`](configuration.md#description-1), then its default target and item patterns from the baseline file. A metric without a description has no entry.
+Prints each metric's rule as Markdown, for an agent to read before it writes code. Each entry is the metric's [`description`](configuration.md#description-1), then its default target from the baseline file. Item patterns stay in the report and the baseline file, since they name the project's own files and exports. A metric without a description has no entry.
 
 Categories and metrics keep the composed order of the configuration and its packs, and dropped metrics do not show. A [`category`](#category) prints only that category.
 

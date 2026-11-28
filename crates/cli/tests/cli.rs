@@ -2743,7 +2743,7 @@ fn unknown_category() {
 }
 
 #[test]
-fn rules_list_each_composed_metric_with_its_description_and_targets() {
+fn rules_list_each_composed_metric_with_its_description_and_default_target() {
     let dir = tempfile::tempdir().unwrap();
     let write = |path: &str, text: &str| {
         let path = dir.path().join(path);
@@ -2765,7 +2765,7 @@ fn rules_list_each_composed_metric_with_its_description_and_targets() {
         "uphill.yaml",
         "packs:\n  - ./packs/a\n  - ./packs/b\nspeed:\n  description: Time of each public call.\n  run: \"true\"\n  parse-time: { description: Parse in one pass. }\n  throughput: { better: higher, description: Serve each request in one pass. }\n  startup: {}\nstyle:\n  enums: { description: \"Use `as const` objects, not enums.\" }\n  long-lines: false\n",
     );
-    // The baseline sets a default target and an item pattern, which follow each rule.
+    // The baseline sets a default target, which follows the rule, and an item pattern, which does not.
     write(
         "uphill.baseline.yaml",
         "speed:\n  parse-time:\n    \"*\": { target: 120µs }\n    \"large/*\": { target: 4ms }\n  throughput: { target: 2000 }\n",
@@ -2782,7 +2782,7 @@ fn rules_list_each_composed_metric_with_its_description_and_targets() {
 
     Time of each public call.
 
-    - Parse in one pass. At most 120 µs. `large/*`: at most 4 ms.
+    - Parse in one pass. At most 120 µs.
     - Serve each request in one pass. At least 2000.
 
     ## Style
