@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "score": 99,
+  "score": 98,
   "categories": [
     {
       "name": "footprint",
@@ -16,7 +16,7 @@
           "description": null,
           "kind": "size",
           "unit": "B",
-          "value": 3003808,
+          "value": 3003824,
           "item": null,
           "score": 94,
           "target": 3500000,
@@ -51,7 +51,7 @@
       "title": "Speed",
       "subject": null,
       "description": null,
-      "score": 99,
+      "score": 95,
       "rounds": 5,
       "metrics": [
         {
@@ -60,9 +60,9 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 614000,
+          "value": 989000,
           "item": null,
-          "score": 98,
+          "score": 90,
           "target": 1000000,
           "default": 1000000,
           "note": null,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 1606000,
+          "value": 2029000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -24937,6 +24937,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "394c876",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "690df35",
               "value": true,
               "target": null,
@@ -25226,12 +25232,6 @@
             },
             {
               "name": "513036e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "2b9729e",
               "value": true,
               "target": null,
               "note": null
@@ -25255,6 +25255,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "394c876",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "690df35",
               "value": true,
               "target": null,
@@ -25544,12 +25550,6 @@
             },
             {
               "name": "513036e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "2b9729e",
               "value": true,
               "target": null,
               "note": null
@@ -25573,6 +25573,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "394c876",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "690df35",
               "value": true,
               "target": null,
@@ -25865,12 +25871,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "2b9729e",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -25880,9 +25880,9 @@
           "description": "Keep each commit header to 100 characters or fewer (commitlint `header-max-length`).",
           "kind": "check",
           "unit": null,
-          "value": 0.94,
+          "value": 0.96,
           "item": null,
-          "score": 94,
+          "score": 96,
           "target": null,
           "default": null,
           "note": null,
@@ -25903,10 +25903,10 @@
               "note": "header must not be longer than 100 characters, current length is 114: feat: add footprint, speed, coverage, types, call-types, type-coverage, and fuzz categories to the typescript pack"
             },
             {
-              "name": "2b9729e",
-              "value": false,
+              "name": "394c876",
+              "value": true,
               "target": null,
-              "note": "header must not be longer than 100 characters, current length is 104: docs: rename the devising-metrics skill to creating-metrics and add Quick Prompt and Packs to the README"
+              "note": null
             },
             {
               "name": "690df35",
@@ -26215,6 +26215,12 @@
               "note": "body's lines must not be longer than 100 characters: fix: measure checked inputs across convention packs"
             },
             {
+              "name": "394c876",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "690df35",
               "value": true,
               "target": null,
@@ -26501,12 +26507,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "2b9729e",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -26526,6 +26526,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "394c876",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "690df35",
               "value": true,
@@ -26816,12 +26822,6 @@
             },
             {
               "name": "513036e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "2b9729e",
               "value": true,
               "target": null,
               "note": null
@@ -27085,10 +27085,10 @@
               "note": null
             },
             {
-              "name": "2b9729e",
-              "value": true,
+              "name": "394c876",
+              "value": null,
               "target": null,
-              "note": null
+              "note": "no known verb form for the opening word: version"
             },
             {
               "name": "f71fba4",
@@ -27224,29 +27224,16 @@
           "description": "Write each changeset as one sentence that opens with a past-tense verb, such as \"Added\".",
           "kind": "check",
           "unit": null,
-          "value": 1,
+          "value": null,
           "item": null,
-          "score": 100,
+          "score": null,
           "target": null,
           "default": null,
-          "note": null,
+          "note": "no changesets",
           "better": "lower",
           "weight": 1,
           "rollup": null,
-          "items": [
-            {
-              "name": ".changeset/action-publish.md",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": ".changeset/overall-score.md",
-              "value": true,
-              "target": null,
-              "note": null
-            }
-          ]
+          "items": []
         },
         {
           "name": "tracked-output",
@@ -27295,16 +27282,6 @@
       "metric": "dynamic-imports",
       "item": null,
       "items": 8,
-      "value": false,
-      "target": true,
-      "gain": 1
-    },
-    {
-      "category": "commits",
-      "subject": null,
-      "metric": "header-length",
-      "item": null,
-      "items": 3,
       "value": false,
       "target": true,
       "gain": 1
