@@ -7,8 +7,6 @@ import * as path from 'node:path'
 import * as test from 'node:test'
 import * as url from 'node:url'
 
-import { expect } from 'bun:test'
-
 const repo = url.fileURLToPath(new URL('../../', import.meta.url))
 type Report = {
   categories: readonly {
@@ -142,27 +140,22 @@ test.test(
       })
       const result = measure(cwd, 0)
 
-      expect(
-        result.item('module-cycle', 'Alone.ts').value,
-      ).toMatchInlineSnapshot(`true`)
-      expect(result.item('module-cycle', 'Gif.ts').value).toMatchInlineSnapshot(
-        `true`,
-      )
-      expect(
+      assert.equal(result.item('module-cycle', 'Alone.ts').value, true)
+      assert.equal(result.item('module-cycle', 'Gif.ts').value, true)
+      assert.equal(
         result.item('module-cycle', 'Broken.ts').note,
-      ).toMatchInlineSnapshot(
-        `"TypeScript source program: unresolved module ./Missing.js at Broken.ts:1"`,
+        'TypeScript source program: unresolved module ./Missing.js at Broken.ts:1',
       )
-      expect(result.item('field-leak', 'Broken.ts').note).toMatchInlineSnapshot(
-        `"TypeScript source program: unresolved module ./Missing.js at Broken.ts:1"`,
+      assert.equal(
+        result.item('field-leak', 'Broken.ts').note,
+        'TypeScript source program: unresolved module ./Missing.js at Broken.ts:1',
       )
       // Uses.ts reaches Broken.ts, so a circle may close through the unresolved import.
-      expect(result.item('module-cycle', 'Uses.ts').note).toMatchInlineSnapshot(
-        `"TypeScript source program: reaches Broken.ts: unresolved module ./Missing.js at Broken.ts:1"`,
+      assert.equal(
+        result.item('module-cycle', 'Uses.ts').note,
+        'TypeScript source program: reaches Broken.ts: unresolved module ./Missing.js at Broken.ts:1',
       )
-      expect(result.item('field-leak', 'Uses.ts').value).toMatchInlineSnapshot(
-        `true`,
-      )
+      assert.equal(result.item('field-leak', 'Uses.ts').value, true)
     }),
 )
 
