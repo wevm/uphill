@@ -342,16 +342,19 @@ function markdownFiles(): readonly string[] {
  */
 function notDocumentation(files: readonly string[]): ReadonlySet<string> {
   if (files.length === 0) return new Set()
+
   const result = Bun.spawnSync(
     ['git', 'check-attr', '-z', '--stdin', 'linguist-documentation'],
     { stderr: 'ignore', stdin: Buffer.from(`${files.join('\0')}\0`) },
   )
   if (!result.success) return new Set()
+
   // The output repeats path, attribute, and value, each ending in NUL.
   const fields = result.stdout.toString().split('\0')
   const excluded = new Set<string>()
   for (let index = 0; index + 2 < fields.length; index += 3)
     if (fields[index + 2] === 'false') excluded.add(fields[index] ?? '')
+
   return excluded
 }
 
