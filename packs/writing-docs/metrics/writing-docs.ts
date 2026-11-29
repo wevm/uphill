@@ -326,14 +326,33 @@ function markdownFiles(): readonly string[] {
   const found = result.success
     ? result.stdout.toString().split('\0')
     : [...new Bun.Glob('**/*.{md,mdx}').scanSync()]
-  return [...new Set(found)]
-    .filter(
-      (file) =>
-        file &&
-        fs.existsSync(file) &&
-        !ignored.some((pattern) => pattern.test(file)),
-    )
-    .sort()
+  const files = [...new Set(found)].filter(
+    (file) =>
+      file &&
+      fs.existsSync(file) &&
+      !ignored.some((pattern) => pattern.test(file)),
+  )
+  const excluded = notDocumentation(files)
+  return files.filter((file) => !excluded.has(file)).sort()
+}
+
+/**
+ * Returns the files whose `linguist-documentation` Git attribute is `false`, the attribute that
+ * GitHub Linguist reads to mark files that are not documentation, such as marketing pages.
+ */
+function notDocumentation(files: readonly string[]): ReadonlySet<string> {
+  if (files.length === 0) return new Set()
+  const result = Bun.spawnSync(
+    ['git', 'check-attr', '-z', '--stdin', 'linguist-documentation'],
+    { stderr: 'ignore', stdin: Buffer.from(`${files.join('\0')}\0`) },
+  )
+  if (!result.success) return new Set()
+  // The output repeats path, attribute, and value, each ending in NUL.
+  const fields = result.stdout.toString().split('\0')
+  const excluded = new Set<string>()
+  for (let index = 0; index + 2 < fields.length; index += 3)
+    if (fields[index + 2] === 'false') excluded.add(fields[index] ?? '')
+  return excluded
 }
 
 /** Quotes an item or note for a metric line, escaping `"` and `\`. */

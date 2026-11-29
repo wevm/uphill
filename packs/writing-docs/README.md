@@ -2,6 +2,8 @@
 
 The pack checks English prose in Markdown files and writes one item per file to the `documentation` category. The textlint parser joins text across emphasis and link labels. The checks exclude link destinations, URL text, Markdown code, and comments.
 
+The pack skips a file whose `linguist-documentation` Git attribute is `false`, the attribute that GitHub Linguist reads for files that are not documentation. A `.gitattributes` line such as `site/** linguist-documentation=false` leaves out a folder of marketing pages.
+
 ## Limits
 
 Each sentence permits 25 words. Each paragraph permits 50 words and six sentences. A heading permits three words. Words are whitespace-delimited tokens with a letter or digit. A length failure reports the source line, count, limit, and an excerpt.

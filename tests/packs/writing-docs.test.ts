@@ -11,12 +11,14 @@ const script = url.fileURLToPath(
   new URL('../../packs/writing-docs/metrics/writing-docs.ts', import.meta.url),
 )
 
-function measure(files: Record<string, string>) {
+function measure(files: Record<string, string>, attributes = '') {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'uphill-writing-'))
   const output = path.join(cwd, 'metrics')
 
   try {
     child.execFileSync('git', ['init', '--quiet'], { cwd })
+    if (attributes)
+      fs.writeFileSync(path.join(cwd, '.gitattributes'), attributes)
     for (const [file, source] of Object.entries(files)) {
       fs.mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true })
       fs.writeFileSync(path.join(cwd, `${file}.md`), source)
@@ -115,6 +117,25 @@ test.test(
       assert.ok(lines.includes(expected), expected)
   },
 )
+
+test.test('skips files whose linguist-documentation attribute is false', () => {
+  const lines = measure(
+    {
+      'docs/guide': 'Does the parser give results?',
+      'site/home': 'Does the parser give results?',
+      'site/kept': 'Does the parser give results?',
+    },
+    'site/** linguist-documentation=false\nsite/kept.md linguist-documentation\n',
+  )
+
+  assert.deepEqual(
+    lines.filter((line) => line.startsWith('conversational-verbs ')).sort(),
+    [
+      'conversational-verbs "docs/guide.md" fail note "line 1: Conversational verb: \\"give\\""',
+      'conversational-verbs "site/kept.md" fail note "line 1: Conversational verb: \\"give\\""',
+    ],
+  )
+})
 
 test.test('reports word and sentence limits at their exact boundaries', () => {
   const words = (count: number) => Array(count).fill('word').join(' ')
