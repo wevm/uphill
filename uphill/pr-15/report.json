@@ -51,7 +51,7 @@
       "title": "Speed",
       "subject": null,
       "description": null,
-      "score": 97,
+      "score": 95,
       "rounds": 8,
       "metrics": [
         {
@@ -60,9 +60,9 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 842000,
+          "value": 996500,
           "item": null,
-          "score": 94,
+          "score": 90,
           "target": 1000000,
           "default": 1000000,
           "note": null,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 1814000,
+          "value": 2023000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -8391,7 +8391,7 @@
               "name": "packs/deslop/metrics/deslop.ts",
               "value": false,
               "target": null,
-              "note": "line 291: string[]"
+              "note": "line 293: string[]"
             },
             {
               "name": ".agents/uphill/metrics/speed.ts",
@@ -20014,7 +20014,7 @@
               "name": "packs/deslop/README.md",
               "value": false,
               "target": null,
-              "note": "line 19: 8 sentences (limit 6): \"The scanner estimates tangles and interface width from source.\""
+              "note": "line 19: 9 sentences (limit 6): \"An unresolved field receiver skips the candidate type's check.\""
             },
             {
               "name": ".agents/plan.md",
@@ -22744,7 +22744,7 @@
               "name": "packs/deslop/metrics/TypeScript.ts",
               "value": false,
               "target": null,
-              "note": "line 160: analyze"
+              "note": "line 178: analyze"
             },
             {
               "name": ".agents/uphill/metrics/speed.ts",
@@ -24937,7 +24937,7 @@
           "rollup": null,
           "items": [
             {
-              "name": "d1f6d6a",
+              "name": "bc4e0b5",
               "value": true,
               "target": null,
               "note": null
@@ -24961,7 +24961,7 @@
           "rollup": null,
           "items": [
             {
-              "name": "d1f6d6a",
+              "name": "bc4e0b5",
               "value": true,
               "target": null,
               "note": null
@@ -24985,7 +24985,7 @@
           "rollup": null,
           "items": [
             {
-              "name": "d1f6d6a",
+              "name": "bc4e0b5",
               "value": true,
               "target": null,
               "note": null
@@ -25009,7 +25009,7 @@
           "rollup": null,
           "items": [
             {
-              "name": "d1f6d6a",
+              "name": "bc4e0b5",
               "value": true,
               "target": null,
               "note": null
@@ -25033,7 +25033,7 @@
           "rollup": null,
           "items": [
             {
-              "name": "d1f6d6a",
+              "name": "bc4e0b5",
               "value": true,
               "target": null,
               "note": null
@@ -25057,7 +25057,7 @@
           "rollup": null,
           "items": [
             {
-              "name": "d1f6d6a",
+              "name": "bc4e0b5",
               "value": true,
               "target": null,
               "note": null
@@ -25081,7 +25081,7 @@
           "rollup": null,
           "items": [
             {
-              "name": "d1f6d6a",
+              "name": "bc4e0b5",
               "value": true,
               "target": null,
               "note": null
@@ -25180,7 +25180,7 @@
       {
         "category": "speed",
         "subject": null,
-        "score": 97,
+        "score": 95,
         "error": null
       },
       {
@@ -25271,10 +25271,10 @@
         "metric": "startup",
         "item": null,
         "change": "within noise",
-        "before": 847000,
-        "after": 842000,
+        "before": 993500,
+        "after": 996500,
         "pairs": 8,
-        "agree": 3
+        "agree": 5
       },
       {
         "category": "speed",
@@ -25282,10 +25282,10 @@
         "metric": "check",
         "item": null,
         "change": "within noise",
-        "before": 1834000,
-        "after": 1814000,
+        "before": 2021000,
+        "after": 2023000,
         "pairs": 8,
-        "agree": 7
+        "agree": 4
       }
     ]
   }

@@ -163,7 +163,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <section class="panel">
 <nav class="gauges" aria-label="Categories">
 <a class="gauge good" href="#s0-footprint"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="94 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">94</span><span class="gauge-label">Footprint</span></a>
-<a class="gauge good" href="#s0-speed"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="97 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">97</span><span class="gauge-label">Speed</span></a>
+<a class="gauge good" href="#s0-speed"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="95 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">95</span><span class="gauge-label">Speed</span></a>
 <a class="gauge good" href="#s0-correctness"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">100</span><span class="gauge-label">Correctness</span></a>
 <a class="gauge good" href="#s0-style"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">100</span><span class="gauge-label">Style</span></a>
 <a class="gauge good" href="#s0-architecture"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="99 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">99</span><span class="gauge-label">Architecture</span></a>
@@ -200,13 +200,13 @@ summary.audit::after{grid-column:3;grid-row:1}
 </ul>
 </section>
 <section class="category" id="s0-speed">
-<header class="category-head"><div class="gauge large good"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="97 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">97</span></div><h2>Speed</h2>
+<header class="category-head"><div class="gauge large good"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="95 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">95</span></div><h2>Speed</h2>
 </header>
 <div class="group-head"><h3>Metrics</h3></div>
 <p class="note muted">Values that vary between runs are the median of 8 rounds.</p>
 <ul class="grid" id="s0-speed-metrics">
-<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Startup</span><span class="metric-score good">94</span></div><div class="metric-value good">842 µs</div><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:28.1%"></span></div><div class="metric-foot">Target 1 ms</div></li>
-<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Check</span><span class="metric-score good">100</span></div><div class="metric-value good">1.8 ms</div><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:12.1%"></span></div><div class="metric-foot">Target 5 ms</div></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Startup</span><span class="metric-score good">90</span></div><div class="metric-value good">996.5 µs</div><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:33.2%"></span></div><div class="metric-foot">Target 1 ms</div></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Check</span><span class="metric-score good">100</span></div><div class="metric-value good">2 ms</div><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:13.5%"></span></div><div class="metric-foot">Target 5 ms</div></li>
 </ul>
 </section>
 <section class="category" id="s0-correctness">
@@ -960,7 +960,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>packs/deslop/metrics/deslop.ts<div class="why">line 291: string[]</div></td><td><span class="chip poor">fail</span></td></tr>
+<tr><td>packs/deslop/metrics/deslop.ts<div class="why">line 293: string[]</div></td><td><span class="chip poor">fail</span></td></tr>
 <tr><td>.agents/uphill/metrics/speed.ts</td><td><span class="chip good">pass</span></td></tr>
 <tr><td>assets/gauges.ts</td><td><span class="chip good">pass</span></td></tr>
 <tr><td>examples/rust-api/.agents/uphill/metrics/footprint.ts</td><td><span class="chip good">pass</span></td></tr>
@@ -3458,7 +3458,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>packs/deslop/README.md<div class="why">line 19: 8 sentences (limit 6): &quot;The scanner estimates tangles and interface width from source.&quot;</div></td><td><span class="chip poor">fail</span></td></tr>
+<tr><td>packs/deslop/README.md<div class="why">line 19: 9 sentences (limit 6): &quot;An unresolved field receiver skips the candidate type&#39;s check.&quot;</div></td><td><span class="chip poor">fail</span></td></tr>
 <tr><td>.agents/plan.md</td><td><span class="chip good">pass</span></td></tr>
 <tr><td>README.md</td><td><span class="chip good">pass</span></td></tr>
 <tr><td>SKILL.md</td><td><span class="chip good">pass</span></td></tr>
@@ -3497,7 +3497,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>packs/deslop/metrics/TypeScript.ts<div class="why">line 160: analyze</div></td><td><span class="chip poor">fail</span></td></tr>
+<tr><td>packs/deslop/metrics/TypeScript.ts<div class="why">line 178: analyze</div></td><td><span class="chip poor">fail</span></td></tr>
 <tr><td>.agents/uphill/metrics/speed.ts</td><td><span class="chip good">pass</span></td></tr>
 <tr><td>assets/gauges.ts</td><td><span class="chip good">pass</span></td></tr>
 <tr><td>examples/rust-api/.agents/uphill/metrics/footprint.ts</td><td><span class="chip good">pass</span></td></tr>
@@ -4645,7 +4645,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>d1f6d6a</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>bc4e0b5</td><td><span class="chip good">pass</span></td></tr>
 </tbody>
 </table></div>
 </details></li>
@@ -4653,7 +4653,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>d1f6d6a</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>bc4e0b5</td><td><span class="chip good">pass</span></td></tr>
 </tbody>
 </table></div>
 </details></li>
@@ -4661,7 +4661,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>d1f6d6a</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>bc4e0b5</td><td><span class="chip good">pass</span></td></tr>
 </tbody>
 </table></div>
 </details></li>
@@ -4669,7 +4669,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>d1f6d6a</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>bc4e0b5</td><td><span class="chip good">pass</span></td></tr>
 </tbody>
 </table></div>
 </details></li>
@@ -4677,7 +4677,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>d1f6d6a</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>bc4e0b5</td><td><span class="chip good">pass</span></td></tr>
 </tbody>
 </table></div>
 </details></li>
@@ -4685,7 +4685,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>d1f6d6a</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>bc4e0b5</td><td><span class="chip good">pass</span></td></tr>
 </tbody>
 </table></div>
 </details></li>
@@ -4693,7 +4693,7 @@ summary.audit::after{grid-column:3;grid-row:1}
 <div class="scroll"><table class="items">
 <thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>d1f6d6a</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>bc4e0b5</td><td><span class="chip good">pass</span></td></tr>
 </tbody>
 </table></div>
 </details></li>
