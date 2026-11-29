@@ -122,6 +122,56 @@ test.test(
       const unknown = measure(cwd, 1)
       for (const file of ['a.h', 'b.ts', 'b.zig', 'B.swift'])
         assert.equal(unknown.item('module-cycle', file).value, null, file)
+      // A module that cannot reach the unresolved import keeps its result.
+      assert.equal(unknown.item('module-cycle', 'c.ts').value, true)
+    }),
+)
+
+test.test(
+  'TypeScript reads asset and ambient imports, and skips only what an unresolved import affects',
+  () =>
+    project((cwd) => {
+      write(cwd, {
+        'Alone.ts': 'export const one = 1',
+        'Broken.ts': `import { missing } from './Missing.js'; export const broken = missing`,
+        'Gif.ts': `import './Gif.module.css'; import text from './Gif.md?raw'; import encode from 'gifenc'; export const gif = [text, encode]`,
+        'Uses.ts': `import { broken } from './Broken.js'; export const uses = broken`,
+        'gifenc.d.ts': `declare module 'gifenc' { const encode: () => void; export default encode }`,
+      })
+      const result = measure(cwd, 0)
+
+      assert.equal(result.item('module-cycle', 'Alone.ts').value, true)
+      assert.equal(result.item('module-cycle', 'Gif.ts').value, true)
+      assert.equal(
+        result.item('module-cycle', 'Broken.ts').note,
+        'TypeScript source program: unresolved module ./Missing.js at Broken.ts:1',
+      )
+      assert.equal(
+        result.item('field-leak', 'Broken.ts').note,
+        'TypeScript source program: unresolved module ./Missing.js at Broken.ts:1',
+      )
+      // Uses.ts reaches Broken.ts, so a circle may close through the unresolved import.
+      assert.equal(
+        result.item('module-cycle', 'Uses.ts').note,
+        'TypeScript source program: reaches Broken.ts: unresolved module ./Missing.js at Broken.ts:1',
+      )
+      assert.equal(result.item('field-leak', 'Uses.ts').value, true)
+
+      // A file that does not parse may call any module, so no module's interface is certain.
+      const functions = Array.from({ length: 8 }, (_, i) => `fn${i}`)
+      write(cwd, {
+        'Api.ts': functions
+          .map((name) => `export function ${name}() { return 1 }`)
+          .join('\n'),
+        'Caller.ts': `import { ${functions.join(', ')} } from './Api.js'; ${functions.map((name) => `${name}();`).join(' ')} export const =`,
+      })
+      const unparsed = measure(cwd, 0)
+
+      assert.equal(
+        unparsed.item('shallow-module', 'Api.ts').note,
+        'TypeScript source program: TypeScript could not parse Caller.ts',
+      )
+      assert.equal(unparsed.item('module-cycle', 'Alone.ts').value, true)
     }),
 )
 
