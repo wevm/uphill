@@ -3,31 +3,43 @@ import * as module from 'node:module'
 import * as path from 'node:path'
 import * as ts from 'typescript'
 
-/** Reads maintained files as one program. An unresolved reference is not a clean finding. */
-export function analyze(files: readonly string[]) {
+/** Extensions of the modules that the program reads as code. Any other import is an asset. */
+const code = /\.(?:[cm]?[jt]sx?|d\.[cm]?ts)$/
+
+/**
+ * Reads maintained files as one program, with the project's declaration files for ambient modules.
+ * An unresolved reference is not a clean finding, so `incomplete` names each file that has one.
+ */
+export function analyze(
+  files: readonly string[],
+  options: analyze.Options = {},
+) {
   const edges = new Map(files.map((file) => [file, new Set<string>()]))
   const fieldsOf = new Map<string, Set<string>>()
   const shown = new Map(files.map((file) => [file, new Set<string>()]))
   const properties = new Map<string, Map<number, string | undefined>>()
-  let incomplete: string | undefined
+  const incomplete = new Map<string, string>()
   let unknownCall: string | undefined
   if (files.length === 0)
     return { edges, fieldsOf, incomplete, properties, shown, unknownCall }
 
-  const program = ts.createProgram([...files], {
-    jsx: ts.JsxEmit.Preserve,
-    module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
-    noEmit: true,
-    skipLibCheck: true,
-    strict: true,
-    target: ts.ScriptTarget.ESNext,
-  })
+  const program = ts.createProgram(
+    [...files, ...(options.declarations ?? [])],
+    {
+      jsx: ts.JsxEmit.Preserve,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      noEmit: true,
+      skipLibCheck: true,
+      strict: true,
+      target: ts.ScriptTarget.ESNext,
+    },
+  )
   const checker = program.getTypeChecker()
   for (const file of files) {
     const tree = program.getSourceFile(file)
     if (!tree || program.getSyntacticDiagnostics(tree).length > 0) {
-      incomplete ??= `TypeScript could not parse ${file}`
+      incomplete.set(file, `TypeScript could not parse ${file}`)
       continue
     }
     const fields = new Map<number, string | undefined>()
@@ -64,20 +76,29 @@ export function analyze(files: readonly string[]) {
       })()
       if (specifier) {
         const location = `${file}:${tree!.getLineAndCharacterOfPosition(specifier.getStart()).line + 1}`
-        if (!ts.isStringLiteralLike(specifier))
-          incomplete ??= `nonliteral module reference at ${location}`
-        else {
+        if (!ts.isStringLiteralLike(specifier)) {
+          if (!incomplete.has(file))
+            incomplete.set(file, `nonliteral module reference at ${location}`)
+        } else {
           const symbol = checker.getSymbolAtLocation(specifier)
           const target = symbol?.declarations?.find(ts.isSourceFile)
-          // A runtime built-in, or a module that only an ambient `declare module` types, is
-          // outside the project, so it adds no edge whether or not its types are installed.
+          // A runtime built-in, a module that only an ambient `declare module` types, or an asset
+          // that a bundler loads, such as `./a.module.css` or `./b.md?raw`, is outside the
+          // program, so it adds no edge whether or not its types are installed.
           const external =
             module.isBuiltin(specifier.text) ||
             /^(bun|deno):/.test(specifier.text) ||
-            symbol?.declarations?.some(ts.isModuleDeclaration)
-          if (!external && !target)
-            incomplete ??= `unresolved module ${specifier.text} at ${location}`
-          else if (target) {
+            symbol?.declarations?.some(ts.isModuleDeclaration) ||
+            (/^[./]/.test(specifier.text) &&
+              /\.\w+$/.test(specifier.text.replace(/[?#].*$/, '')) &&
+              !code.test(specifier.text.replace(/[?#].*$/, '')))
+          if (!external && !target) {
+            if (!incomplete.has(file))
+              incomplete.set(
+                file,
+                `unresolved module ${specifier.text} at ${location}`,
+              )
+          } else if (target) {
             const to = path.relative('.', target.fileName)
             if (edges.has(to) && file !== to) edges.get(file)!.add(to)
           }
@@ -134,4 +155,12 @@ export function analyze(files: readonly string[]) {
     visit(tree)
   }
   return { edges, fieldsOf, incomplete, properties, shown, unknownCall }
+}
+
+export declare namespace analyze {
+  /** The inputs of the program beyond its measured files. */
+  type Options = {
+    /** Declaration files that type ambient modules, such as `declare module 'gifenc'`. */
+    declarations?: readonly string[] | undefined
+  }
 }

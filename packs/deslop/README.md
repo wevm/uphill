@@ -14,9 +14,9 @@ Without deslop-please, the scanner follows explicit Rust module paths and simple
 
 - **C, Go, and Zig:** Tree-sitter identifies quoted C includes, Go import declarations, and literal Zig file imports. The scanner does not run a preprocessor, apply Go build tags or replacements, or interpret a Zig build script.
 - **Swift:** The scanner connects direct calls and named types to unique top-level declarations in the same directory. It does not resolve overloaded calls, dynamic dispatch, or Swift package targets.
-- **TypeScript:** The pack's TypeScript checker resolves imports, field receivers, and called declarations, including aliases. It uses one bundler-resolution source program, not the project's build configuration.
+- **TypeScript:** The pack's TypeScript checker resolves imports, field receivers, and called declarations, including aliases. It uses one bundler-resolution source program, not the project's build configuration. The program reads the project's declaration files, so an ambient `declare module` resolves. A relative import of a file that is not code, such as `./a.module.css` or `./b.md?raw`, is an asset and adds no edge.
 
-A recognized but unresolved import skips graph-dependent checks for that language unless a confirmed violation already fails the item. An unresolved field receiver skips the candidate type's check. The scanner estimates tangles and interface width from source. A passing scanner check is not a compiler guarantee.
+A TypeScript file with an unresolved import or a nonliteral dynamic import skips its own checks. A module that reaches that file skips its circle checks, since a circle may close through the unknown import. Other files keep their results. In the other languages, a recognized but unresolved import skips graph-dependent checks for that language. A confirmed violation always fails its item. An unresolved field receiver skips the candidate type's check. The scanner estimates tangles and interface width from source. A passing scanner check is not a compiler guarantee.
 
 ## Requirements
 

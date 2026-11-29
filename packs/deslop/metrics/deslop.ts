@@ -62,10 +62,9 @@ languages['.mts'] = languages['.ts']!
 languages['.tsx'] = languages['.ts']!
 
 /** Paths that are not maintained source: generated code, installed packages, and vendored code. */
-const ignored = [
-  /(^|\/)(dist|build|node_modules|target|vendor|zig-cache|\.zig-cache|zig-out)\//,
-  /\.d\.ts$/,
-]
+const generated =
+  /(^|\/)(dist|build|node_modules|target|vendor|zig-cache|\.zig-cache|zig-out)\//
+const ignored = [generated, /\.d\.ts$/]
 const tests =
   /(^|\/)(tests?|__tests__|benches)\/|[._](test|spec)\.\w+$|_test\.go$/
 
@@ -119,12 +118,15 @@ if (candidates.length === 0) {
 
 const ts = TypeScript.analyze(
   files.filter((file) => /\.(?:m?ts|tsx)$/.test(file)),
+  {
+    declarations: list(['*.d.ts', '*.d.mts']).filter(
+      (file) => !generated.test(file),
+    ),
+  },
 )
-if (ts.incomplete)
-  for (const file of ts.edges.keys())
-    for (const lint of lints) skipped.get(lint)!.set(file, ts.incomplete)
 const imports = await Imports.analyze(files)
 const graph = uses()
+incompleteFiles()
 const extents = types()
 const tangles = circles(typeGraph())
 
@@ -279,6 +281,34 @@ function uses(): Map<string, Set<string>> {
         skipped.get(lint)!.set(moduleOf(file), reason)
   }
   return edges
+}
+
+/**
+ * Skips each check of a TypeScript file with an unresolved reference. A module that reaches such a
+ * file may close a circle through the reference, so it skips its circle checks too.
+ */
+function incompleteFiles(): void {
+  const users = new Map<string, string[]>()
+  for (const [from, to] of graph)
+    for (const other of to)
+      users.set(other, [...(users.get(other) ?? []), from])
+
+  for (const [file, reason] of ts.incomplete) {
+    for (const lint of lints) skipped.get(lint)!.set(file, reason)
+
+    const reaching = [file]
+    const seen = new Set(reaching)
+    for (const module of reaching)
+      for (const from of users.get(module) ?? [])
+        if (!seen.has(from)) {
+          seen.add(from)
+          reaching.push(from)
+        }
+    for (const module of reaching)
+      for (const lint of ['module-cycle', 'tangle'] as const)
+        if (!skipped.get(lint)!.has(module))
+          skipped.get(lint)!.set(module, `reaches ${file}: ${reason}`)
+  }
 }
 
 /** Returns the file of the longest module path that a Rust path names, such as `crate::a::b`. */
