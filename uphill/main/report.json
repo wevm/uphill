@@ -51,7 +51,7 @@
       "title": "Speed",
       "subject": null,
       "description": null,
-      "score": 97,
+      "score": 99,
       "rounds": 5,
       "metrics": [
         {
@@ -60,9 +60,9 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 854000,
+          "value": 614000,
           "item": null,
-          "score": 94,
+          "score": 98,
           "target": 1000000,
           "default": 1000000,
           "note": null,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 1823000,
+          "value": 1606000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -8377,9 +8377,9 @@
           "description": "Annotate arrays as `readonly T[]`. Keep an array mutable only where code mutates the binding or a function's result.",
           "kind": "check",
           "unit": null,
-          "value": 1,
+          "value": 0.9846153846153847,
           "item": null,
-          "score": 100,
+          "score": 98,
           "target": null,
           "default": null,
           "note": null,
@@ -8387,6 +8387,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "packs/deslop/metrics/deslop.ts",
+              "value": false,
+              "target": null,
+              "note": "line 293: string[]"
+            },
             {
               "name": ".agents/uphill/metrics/speed.ts",
               "value": true,
@@ -8527,12 +8533,6 @@
             },
             {
               "name": "packs/deslop/metrics/TypeScript.ts",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "packs/deslop/metrics/deslop.ts",
               "value": true,
               "target": null,
               "note": null
@@ -19790,9 +19790,9 @@
           "description": "Keep each paragraph to about 40 words, and never more than 50.",
           "kind": "check",
           "unit": null,
-          "value": 1,
+          "value": 0.96875,
           "item": null,
-          "score": 100,
+          "score": 97,
           "target": null,
           "default": null,
           "note": null,
@@ -19800,6 +19800,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "packs/deslop/README.md",
+              "value": false,
+              "target": null,
+              "note": "line 17: 56 words (limit 50): \"TypeScript: The pack's TypeScript checker resolves imports, field receivers, an…\" (and 1 more)"
+            },
             {
               "name": ".agents/plan.md",
               "value": true,
@@ -19946,12 +19952,6 @@
             },
             {
               "name": "npm/README.md",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "packs/deslop/README.md",
               "value": true,
               "target": null,
               "note": null
@@ -20000,9 +20000,9 @@
           "description": "Keep each paragraph to six sentences or fewer.",
           "kind": "check",
           "unit": null,
-          "value": 1,
+          "value": 0.96875,
           "item": null,
-          "score": 100,
+          "score": 97,
           "target": null,
           "default": null,
           "note": null,
@@ -20010,6 +20010,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "packs/deslop/README.md",
+              "value": false,
+              "target": null,
+              "note": "line 19: 9 sentences (limit 6): \"An unresolved field receiver skips the candidate type's check.\""
+            },
             {
               "name": ".agents/plan.md",
               "value": true,
@@ -20156,12 +20162,6 @@
             },
             {
               "name": "npm/README.md",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "packs/deslop/README.md",
               "value": true,
               "target": null,
               "note": null
@@ -22730,9 +22730,9 @@
           "description": "Document every export with TSDoc. Overloads share the comment on the first signature.",
           "kind": "check",
           "unit": null,
-          "value": 1,
+          "value": 0.9846153846153847,
           "item": null,
-          "score": 100,
+          "score": 98,
           "target": null,
           "default": null,
           "note": null,
@@ -22740,6 +22740,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "packs/deslop/metrics/TypeScript.ts",
+              "value": false,
+              "target": null,
+              "note": "line 178: analyze"
+            },
             {
               "name": ".agents/uphill/metrics/speed.ts",
               "value": true,
@@ -22874,12 +22880,6 @@
             },
             {
               "name": "packs/deslop/metrics/Rust.ts",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "packs/deslop/metrics/TypeScript.ts",
               "value": true,
               "target": null,
               "note": null
@@ -24937,6 +24937,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "f71fba4",
               "value": true,
               "target": null,
@@ -25226,12 +25232,6 @@
             },
             {
               "name": "2b9729e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "a4f5ace",
               "value": true,
               "target": null,
               "note": null
@@ -25255,6 +25255,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "f71fba4",
               "value": true,
               "target": null,
@@ -25544,12 +25550,6 @@
             },
             {
               "name": "2b9729e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "a4f5ace",
               "value": true,
               "target": null,
               "note": null
@@ -25573,6 +25573,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "f71fba4",
               "value": true,
               "target": null,
@@ -25862,12 +25868,6 @@
             },
             {
               "name": "2b9729e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "a4f5ace",
               "value": true,
               "target": null,
               "note": null
@@ -25909,6 +25909,12 @@
               "note": "header must not be longer than 100 characters, current length is 104: docs: rename the devising-metrics skill to creating-metrics and add Quick Prompt and Packs to the README"
             },
             {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "f71fba4",
               "value": true,
               "target": null,
@@ -26180,12 +26186,6 @@
             },
             {
               "name": "513036e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "a4f5ace",
               "value": true,
               "target": null,
               "note": null
@@ -26215,6 +26215,12 @@
               "note": "body's lines must not be longer than 100 characters: fix: measure checked inputs across convention packs"
             },
             {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "f71fba4",
               "value": true,
               "target": null,
@@ -26498,12 +26504,6 @@
             },
             {
               "name": "2b9729e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "a4f5ace",
               "value": true,
               "target": null,
               "note": null
@@ -26527,6 +26527,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "f71fba4",
               "value": true,
               "target": null,
@@ -26819,12 +26825,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "a4f5ace",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -26844,6 +26844,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "c449d90",
               "value": true,
@@ -27080,12 +27086,6 @@
             },
             {
               "name": "2b9729e",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "a4f5ace",
               "value": true,
               "target": null,
               "note": null
@@ -27152,9 +27152,9 @@
           "description": "Add or edit a test source file in each `fix:` commit.",
           "kind": "check",
           "unit": null,
-          "value": 0.75,
+          "value": 0.7777777777777778,
           "item": null,
-          "score": 75,
+          "score": 78,
           "target": null,
           "default": null,
           "note": null,
@@ -27173,6 +27173,12 @@
               "value": false,
               "target": null,
               "note": "changes no test: fix: format pack uphill.yaml descriptions with oxfmt"
+            },
+            {
+              "name": "690df35",
+              "value": true,
+              "target": null,
+              "note": null
             },
             {
               "name": "34a1ea0",
