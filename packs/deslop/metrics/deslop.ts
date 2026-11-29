@@ -285,7 +285,9 @@ function uses(): Map<string, Set<string>> {
 
 /**
  * Skips each check of a TypeScript file with an unresolved reference. A module that reaches such a
- * file may close a circle through the reference, so it skips its circle checks too.
+ * file may close a circle through the reference, so it skips its circle checks too. A file that
+ * does not parse may call or reach into any module, so each module skips its interface and field
+ * checks as well.
  */
 function incompleteFiles(): void {
   const users = new Map<string, string[]>()
@@ -309,6 +311,15 @@ function incompleteFiles(): void {
         if (!skipped.get(lint)!.has(module))
           skipped.get(lint)!.set(module, `reaches ${file}: ${reason}`)
   }
+
+  const unparsed = ts.unparsed[0]
+  if (unparsed)
+    for (const module of ts.edges.keys())
+      for (const lint of ['field-leak', 'shallow-module'] as const)
+        if (!skipped.get(lint)!.has(module))
+          skipped
+            .get(lint)!
+            .set(module, `TypeScript could not parse ${unparsed}`)
 }
 
 /** Returns the file of the longest module path that a Rust path names, such as `crate::a::b`. */

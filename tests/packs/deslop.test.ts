@@ -156,6 +156,22 @@ test.test(
         'TypeScript source program: reaches Broken.ts: unresolved module ./Missing.js at Broken.ts:1',
       )
       assert.equal(result.item('field-leak', 'Uses.ts').value, true)
+
+      // A file that does not parse may call any module, so no module's interface is certain.
+      const functions = Array.from({ length: 8 }, (_, i) => `fn${i}`)
+      write(cwd, {
+        'Api.ts': functions
+          .map((name) => `export function ${name}() { return 1 }`)
+          .join('\n'),
+        'Caller.ts': `import { ${functions.join(', ')} } from './Api.js'; ${functions.map((name) => `${name}();`).join(' ')} export const =`,
+      })
+      const unparsed = measure(cwd, 0)
+
+      assert.equal(
+        unparsed.item('shallow-module', 'Api.ts').note,
+        'TypeScript source program: TypeScript could not parse Caller.ts',
+      )
+      assert.equal(unparsed.item('module-cycle', 'Alone.ts').value, true)
     }),
 )
 

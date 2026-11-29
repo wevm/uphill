@@ -19,9 +19,18 @@ export function analyze(
   const shown = new Map(files.map((file) => [file, new Set<string>()]))
   const properties = new Map<string, Map<number, string | undefined>>()
   const incomplete = new Map<string, string>()
+  const unparsed: string[] = []
   let unknownCall: string | undefined
   if (files.length === 0)
-    return { edges, fieldsOf, incomplete, properties, shown, unknownCall }
+    return {
+      edges,
+      fieldsOf,
+      incomplete,
+      properties,
+      shown,
+      unknownCall,
+      unparsed,
+    }
 
   const program = ts.createProgram(
     [...files, ...(options.declarations ?? [])],
@@ -40,6 +49,7 @@ export function analyze(
     const tree = program.getSourceFile(file)
     if (!tree || program.getSyntacticDiagnostics(tree).length > 0) {
       incomplete.set(file, `TypeScript could not parse ${file}`)
+      unparsed.push(file)
       continue
     }
     const fields = new Map<number, string | undefined>()
@@ -154,7 +164,15 @@ export function analyze(
     }
     visit(tree)
   }
-  return { edges, fieldsOf, incomplete, properties, shown, unknownCall }
+  return {
+    edges,
+    fieldsOf,
+    incomplete,
+    properties,
+    shown,
+    unknownCall,
+    unparsed,
+  }
 }
 
 export declare namespace analyze {
