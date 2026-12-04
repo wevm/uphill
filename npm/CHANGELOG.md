@@ -1,5 +1,11 @@
 # uphill
 
+## 0.0.14
+
+### Patch Changes
+
+- 2d80cfc: Left item patterns out of `uphill rules` and `.agents/uphill/rules.md`, which kept each metric's description and default target, since the patterns named the project's own files and exports.
+
 ## 0.0.13
 
 ### Patch Changes
