@@ -138,15 +138,20 @@ function signature(node: Node, grammar: Grammar) {
     return node.childForFieldName('name')?.text
   })()
   const parent = node.parent
-  const binding =
-    parent?.childForFieldName('value')?.id === node.id
-      ? (parent.childForFieldName('name')?.text ??
-        parent.childForFieldName('key')?.text)
+  const bound = parent?.childForFieldName('value')?.id === node.id
+  const binding = bound ? parent.childForFieldName('name')?.text : undefined
+  // An object property is not a name in scope, so a bare `key()` in its value calls the outer
+  // binding, as in `{ dispose: () => dispose(client) }`. Only a function expression reaches
+  // itself, through `this.key()`, and an arrow function's `this` is the outer one.
+  const key =
+    bound && parent.type === 'pair'
+      ? parent.childForFieldName('key')?.text
       : undefined
   const receiver = node
     .childForFieldName('receiver')
     ?.firstNamedChild?.childForFieldName('name')?.text
   const calls = new Set<string>()
+  if (key && node.type !== 'arrow_function') calls.add(`this.${key}`)
   for (const id of [name, binding]) {
     if (!id) continue
     if (receiver) calls.add(`${receiver}.${id}`)
@@ -199,7 +204,7 @@ function signature(node: Node, grammar: Grammar) {
       if (param?.type === 'parameter')
         calls.delete(param.childForFieldName('name')?.text ?? '')
     }
-  return { calls, name: name ?? binding }
+  return { calls, name: name ?? binding ?? key }
 }
 
 // A declaration hides a bare self-call (or its receiver) only in its own lexical block.
