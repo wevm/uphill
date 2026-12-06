@@ -60,7 +60,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 753000,
+          "value": 757000,
           "item": null,
           "score": 96,
           "target": 1000000,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 1735000,
+          "value": 1816000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -24917,7 +24917,7 @@
       "title": "Commits",
       "subject": null,
       "description": null,
-      "score": 97,
+      "score": 98,
       "rounds": 1,
       "metrics": [
         {
@@ -24936,6 +24936,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "86db416",
               "value": true,
@@ -25226,12 +25232,6 @@
             },
             {
               "name": "9576917",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "049ea92",
               "value": true,
               "target": null,
               "note": null
@@ -25255,6 +25255,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "86db416",
               "value": true,
               "target": null,
@@ -25544,12 +25550,6 @@
             },
             {
               "name": "9576917",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "049ea92",
               "value": true,
               "target": null,
               "note": null
@@ -25573,6 +25573,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "86db416",
               "value": true,
               "target": null,
@@ -25862,12 +25868,6 @@
             },
             {
               "name": "9576917",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "049ea92",
               "value": true,
               "target": null,
               "note": null
@@ -25903,6 +25903,12 @@
               "note": "header must not be longer than 100 characters, current length is 114: feat: add footprint, speed, coverage, types, call-types, type-coverage, and fuzz categories to the typescript pack"
             },
             {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "86db416",
               "value": true,
               "target": null,
@@ -26180,12 +26186,6 @@
             },
             {
               "name": "9576917",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "049ea92",
               "value": true,
               "target": null,
               "note": null
@@ -26215,6 +26215,12 @@
               "note": "body's lines must not be longer than 100 characters: fix: measure checked inputs across convention packs"
             },
             {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "86db416",
               "value": true,
               "target": null,
@@ -26498,12 +26504,6 @@
             },
             {
               "name": "ea03771",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "049ea92",
               "value": true,
               "target": null,
               "note": null
@@ -26527,6 +26527,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "86db416",
               "value": true,
               "target": null,
@@ -26819,12 +26825,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "049ea92",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -26844,6 +26844,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "2d80cfc",
               "value": true,
@@ -27062,12 +27068,6 @@
             },
             {
               "name": "9576917",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "049ea92",
               "value": true,
               "target": null,
               "note": null
@@ -27152,9 +27152,9 @@
           "description": "Add or edit a test source file in each `fix:` commit.",
           "kind": "check",
           "unit": null,
-          "value": 0.8,
+          "value": 0.8181818181818182,
           "item": null,
-          "score": 80,
+          "score": 82,
           "target": null,
           "default": null,
           "note": null,
@@ -27173,6 +27173,12 @@
               "value": false,
               "target": null,
               "note": "changes no test: fix: format pack uphill.yaml descriptions with oxfmt"
+            },
+            {
+              "name": "ef98914",
+              "value": true,
+              "target": null,
+              "note": null
             },
             {
               "name": "2d80cfc",
@@ -27230,16 +27236,23 @@
           "description": "Write each changeset as one sentence that opens with a past-tense verb, such as \"Added\".",
           "kind": "check",
           "unit": null,
-          "value": null,
+          "value": 1,
           "item": null,
-          "score": null,
+          "score": 100,
           "target": null,
           "default": null,
-          "note": "no changesets",
+          "note": null,
           "better": "lower",
           "weight": 1,
           "rollup": null,
-          "items": []
+          "items": [
+            {
+              "name": ".changeset/tigerstyle-object-members.md",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
         },
         {
           "name": "tracked-output",
@@ -27263,6 +27276,16 @@
   ],
   "opportunities": [
     {
+      "category": "architecture",
+      "subject": null,
+      "metric": "dynamic-imports",
+      "item": null,
+      "items": 8,
+      "value": false,
+      "target": true,
+      "gain": 1
+    },
+    {
       "category": "commits",
       "subject": null,
       "metric": "fix-tests",
@@ -27278,16 +27301,6 @@
       "metric": "fix-tests",
       "item": "ee76cd9",
       "items": 1,
-      "value": false,
-      "target": true,
-      "gain": 1
-    },
-    {
-      "category": "architecture",
-      "subject": null,
-      "metric": "dynamic-imports",
-      "item": null,
-      "items": 8,
       "value": false,
       "target": true,
       "gain": 1
