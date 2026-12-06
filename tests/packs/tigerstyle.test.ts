@@ -132,6 +132,14 @@ test.test(
         'const inner = (n: number): string => n ? `${inner(n-1)}` : "done";\nfunction check(and: boolean) { console.assert(and); }',
       )
       write(
+        'members.ts',
+        'function dispose(n: number) { return n }\nconst client = { dispose: () => dispose(1), fetch: (url: string) => fetch(url) }',
+      )
+      write(
+        'member.ts',
+        'const counter = { walk: function (n: number): number { return n ? this.walk(n - 1) : n } }',
+      )
+      write(
         'module.go',
         'package main\ntype counter struct{}\nfunc (c counter) step(n int) int { if n>0 {return c.step(n-1)}; return n }\nfunc assert(ok bool) { if !ok { panic("error") } }',
       )
@@ -193,6 +201,8 @@ test.test(
       has('recursion', { item: 'module.go', value: 'fail' })
       has('assertion-density', { item: 'module.go', value: '0.00' })
       has('recursion', { item: 'probe.cts', value: 'fail' })
+      has('recursion', { item: 'members.ts', value: 'pass' })
+      has('recursion', { item: 'member.ts', value: 'fail' })
       has('compound-assertions', { item: 'probe.cts', value: 'pass' })
       has('zero-dependencies', { item: 'go.mod', value: 'pass' })
       for (const file of ['build.zig.zon', 'package.json', 'Package.swift'])
