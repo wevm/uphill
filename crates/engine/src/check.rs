@@ -48,7 +48,8 @@ impl Report {
 
 /// Splits the lines of one run among the categories that share its `run` command: each line goes
 /// to the category that configures its metric. A line that none of them configures goes to the
-/// first, which warns about it.
+/// first, which warns about it. A line whose item the configuration's `exclude` matches goes to
+/// none.
 pub fn route<'a>(categories: &[&Category], lines: &[Line<'a>]) -> Vec<Vec<Line<'a>>> {
     let mut routed: Vec<Vec<Line<'a>>> = categories.iter().map(|_| Vec::new()).collect();
 
@@ -62,6 +63,18 @@ pub fn route<'a>(categories: &[&Category], lines: &[Line<'a>]) -> Vec<Vec<Line<'
                     .any(|metric| metric.name == line.metric)
             })
             .unwrap_or(0);
+        // An item the configuration excludes counts as never written.
+        let excluded = |category: &&Category| {
+            line.item.as_deref().is_some_and(|item| {
+                category
+                    .exclude
+                    .iter()
+                    .any(|pattern| crate::config::glob(pattern, item))
+            })
+        };
+        if categories.get(at).is_some_and(excluded) {
+            continue;
+        }
         if let Some(lines) = routed.get_mut(at) {
             lines.push(line.clone());
         }

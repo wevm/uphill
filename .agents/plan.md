@@ -340,6 +340,13 @@ Uphill keeps Lighthouse's scoring and depth, and replaces its fixed browser gath
     The action's `publish` writes it as `badges/score.json` and draws `badges/score.svg`, so a README shows one badge instead of one per category.
 
     Lighthouse has no project score, and one number can hide a poor category behind good ones. Thus the category gauges stay in every report and the comment. A badge with every category score lost because jxom wants one number.
+50. **A top-level `exclude` drops items by pattern.** Decided 2026-12-08 with jxom. `exclude` lists item patterns, such as `site/*`, where `*` matches any characters.
+
+    Uphill ignores each line whose item matches one, in project and pack categories alike, as if no script wrote it. It drops the line where it routes a run's lines, so scoring, baselines, and comparisons never see it.
+
+    zeptos keeps its docs site in `site/`, an application with its own dependencies. The packs measured it as library source, and it lowered the configuration and documentation scores.
+
+    A pack has no way to learn a project's boundaries, and a Git attribute per pack would repeat one decision in every pack. A filter on item names covers every pack whose items are paths, and a metric without items stays as it is.
 
 ## The Contract
 
