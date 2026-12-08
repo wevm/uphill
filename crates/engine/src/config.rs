@@ -134,6 +134,9 @@ pub struct Category {
     pub description: Option<String>,
     /// The pack's metrics that the project drops with `metric: false`. Their lines are ignored.
     pub dropped: Vec<String>,
+    /// Item patterns from the top-level `exclude` key, such as `site/*`. A line whose item
+    /// matches one is ignored, as if no script wrote it.
+    pub exclude: Vec<String>,
     /// The position of the category's name.
     pub location: Location,
     /// Metrics in the order the file declares them.
@@ -291,26 +294,32 @@ pub struct Pattern {
 impl Pattern {
     /// Returns whether the pattern matches an item name.
     pub fn matches(&self, item: &str) -> bool {
-        let mut parts = self.pattern.split('*');
-        let Some(mut rest) = item.strip_prefix(parts.next().unwrap_or_default()) else {
-            return false;
-        };
-        let parts: Vec<&str> = parts.collect();
-        let Some((last, middle)) = parts.split_last() else {
-            return rest.is_empty();
-        };
-
-        // Each middle part matches at its first occurrence, which leaves the most room for the
-        // parts after it.
-        for part in middle {
-            match rest.find(part) {
-                Some(at) => rest = &rest[at + part.len()..],
-                None => return false,
-            }
-        }
-
-        rest.ends_with(last)
+        glob(&self.pattern, item)
     }
+}
+
+/// Returns whether `pattern` matches `text`: `*` matches any run of characters, and every other
+/// character matches itself.
+pub(crate) fn glob(pattern: &str, text: &str) -> bool {
+    let mut parts = pattern.split('*');
+    let Some(mut rest) = text.strip_prefix(parts.next().unwrap_or_default()) else {
+        return false;
+    };
+    let parts: Vec<&str> = parts.collect();
+    let Some((last, middle)) = parts.split_last() else {
+        return rest.is_empty();
+    };
+
+    // Each middle part matches at its first occurrence, which leaves the most room for the
+    // parts after it.
+    for part in middle {
+        match rest.find(part) {
+            Some(at) => rest = &rest[at + part.len()..],
+            None => return false,
+        }
+    }
+
+    rest.ends_with(last)
 }
 
 /// The direction in which a metric improves.
@@ -382,8 +391,10 @@ pub fn compose(source: &str, format: Format, packs: &[Pack]) -> Result<Config, E
         timeout: DEFAULT_TIMEOUT,
     };
     let mut setup = None;
+    let mut exclude = Vec::new();
     for (key, value) in pairs {
         match self::key(source, key)? {
+            "exclude" => exclude = patterns(source, value, format)?,
             "run" => defaults.run = Some(command(source, value, "run")?),
             "setup" => setup = Some(command(source, value, "setup")?),
             "timeout" => defaults.timeout = duration(source, value)?,
@@ -398,7 +409,7 @@ pub fn compose(source: &str, format: Format, packs: &[Pack]) -> Result<Config, E
         let name = self::key(source, key)?;
         if matches!(
             name,
-            "allowed-packs" | "packs" | "run" | "setup" | "timeout"
+            "allowed-packs" | "exclude" | "packs" | "run" | "setup" | "timeout"
         ) {
             continue;
         }
@@ -463,6 +474,9 @@ pub fn compose(source: &str, format: Format, packs: &[Pack]) -> Result<Config, E
 
     if categories.is_empty() {
         return Err(nothing_configured(format));
+    }
+    for category in &mut categories {
+        category.exclude.clone_from(&exclude);
     }
 
     Ok(Config {
@@ -693,6 +707,7 @@ fn category(
     Ok(Category {
         description,
         dropped,
+        exclude: Vec::new(),
         location: base.map_or_else(|| Location::of(source, key.offset), |base| base.location),
         metrics,
         name: name.to_owned(),
@@ -988,6 +1003,33 @@ fn command(source: &str, value: &Node, key: &str) -> Result<String, Error> {
         ));
     }
     Ok(command.to_owned())
+}
+
+/// Parses the top-level `exclude` key: a list of item patterns, such as `[site/*]`.
+fn patterns(source: &str, value: &Node, format: Format) -> Result<Vec<String>, Error> {
+    let invalid = || {
+        Error::at(
+            Code::InvalidType,
+            source,
+            value.offset,
+            format.pick(
+                "`exclude` must list item patterns, such as `exclude: [site/*]`".to_owned(),
+                "`exclude` must list item patterns, such as `exclude = [\"site/*\"]`".to_owned(),
+            ),
+        )
+    };
+    let Kind::Sequence(items) = &value.kind else {
+        return Err(invalid());
+    };
+    items
+        .iter()
+        .map(|item| {
+            item.text()
+                .filter(|text| !text.is_empty())
+                .map(str::to_owned)
+        })
+        .collect::<Option<Vec<String>>>()
+        .ok_or_else(invalid)
 }
 
 /// Parses a duration such as `10m`, `30s`, or `500ms`.

@@ -61,6 +61,18 @@ Patterns that each remote pack in `packs` must match, where `*` matches any char
 allowed-packs: [wevm/*]
 ```
 
+### `exclude`
+
+- **Type:** list of item patterns
+- **Default:** none
+
+Items that every category ignores, where `*` matches any characters and a pattern matches the whole item. A line whose item matches a pattern counts as never written, in the project's categories and every pack's. A metric without items is not affected.
+
+```yaml title=".agents/uphill/uphill.yaml"
+# The docs site is an application with its own dependencies, not library source.
+exclude: [site/*]
+```
+
 ### `packs`
 
 - **Type:** list of sources, or mappings with `pack`, `categories`, and `install`

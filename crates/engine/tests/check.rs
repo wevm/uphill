@@ -227,3 +227,36 @@ fn routes_shared_lines_to_the_category_that_configures_them() {
     ]
     "#);
 }
+
+#[test]
+fn drops_lines_whose_item_the_configuration_excludes() {
+    let config =
+        "exclude: [site/*, \"*.generated.ts\"]\n\ndocs:\n  run: \"true\"\n  export-docs: {}\n";
+    let parsed = config::parse(config, Format::Yaml).unwrap();
+    let categories: Vec<_> = parsed.categories.iter().collect();
+    let lines = lines::parse(
+        "export-docs site/src/Head.ts fail\nexport-docs src/site/Head.ts pass\nexport-docs site pass\nexport-docs src/api.generated.ts fail\nexport-docs src/api.ts pass\n",
+    )
+    .unwrap();
+
+    let routed: Vec<Vec<String>> = check::route(&categories, &lines)
+        .iter()
+        .map(|lines| {
+            lines
+                .iter()
+                .filter_map(|line| line.item.as_deref().map(str::to_owned))
+                .collect()
+        })
+        .collect();
+
+    // A pattern matches the whole item, so `src/site/Head.ts` and `site` stay.
+    insta::assert_debug_snapshot!(routed, @r#"
+    [
+        [
+            "src/site/Head.ts",
+            "site",
+            "src/api.ts",
+        ],
+    ]
+    "#);
+}

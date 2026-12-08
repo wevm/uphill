@@ -67,6 +67,7 @@ footprint:
             Category {
                 description: None,
                 dropped: [],
+                exclude: [],
                 location: Location {
                     column: 1,
                     line: 2,
@@ -127,6 +128,7 @@ footprint:
             Category {
                 description: None,
                 dropped: [],
+                exclude: [],
                 location: Location {
                     column: 1,
                     line: 8,
