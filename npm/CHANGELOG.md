@@ -1,5 +1,12 @@
 # uphill
 
+## 0.0.15
+
+### Patch Changes
+
+- f9b3070: Added a top-level `exclude` key that drops every line whose item matches one of its patterns, such as `site/*`.
+- ef98914: Stopped the TigerStyle pack's recursion check from reading an object property's call to the outer binding of the same name, such as `{ dispose: () => dispose(client) }`, as a self-call.
+
 ## 0.0.14
 
 ### Patch Changes
