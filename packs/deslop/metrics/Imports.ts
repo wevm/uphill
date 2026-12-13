@@ -21,6 +21,7 @@ export async function analyze(files: readonly string[]) {
   const calls = new Map<string, Set<string>>()
   const types = new Map<string, Set<string>>()
   const shadows = new Map<string, Set<string>>()
+  const zigPublic = new Map<string, Set<string>>()
 
   for (const file of files) {
     const ext = path.extname(file)
@@ -76,6 +77,13 @@ export async function analyze(files: readonly string[]) {
           literal(directive.childForFieldName('path'))
         }
       } else if (grammar === 'zig') {
+        const names = new Set<string>()
+        for (const fn of root.descendantsOfType('function_declaration')) {
+          const name = fn?.childForFieldName('name')
+          if (name && fn?.firstChild?.type === 'pub') names.add(name.text)
+        }
+        zigPublic.set(file, names)
+
         for (const builtin of root.descendantsOfType('builtin_function')) {
           if (builtin?.firstNamedChild?.text !== '@import') continue
           const args = builtin.lastNamedChild?.namedChildren.filter(
@@ -141,5 +149,5 @@ export async function analyze(files: readonly string[]) {
       } else if (owners[0] !== file) edges.get(file)!.add(owners[0]!)
     }
   }
-  return { edges, incomplete }
+  return { edges, incomplete, zigPublic }
 }

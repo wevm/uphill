@@ -125,6 +125,7 @@ const ts = TypeScript.analyze(
   },
 )
 const imports = await Imports.analyze(files)
+const zigIncomplete = new Map<string, string>()
 const graph = uses()
 incompleteFiles()
 const extents = types()
@@ -221,8 +222,10 @@ function uses(): Map<string, Set<string>> {
     const dir = path.dirname(file)
     const from = moduleOf(file)
     const targets = [...(ts.edges.get(file) ?? [])]
-    const unknown = (description: string) =>
-      unresolved.set(source.language, `${file}: ${description}`)
+    const unknown = (description: string) => {
+      if (source.extension === '.zig') zigIncomplete.set(file, description)
+      else unresolved.set(source.language, `${file}: ${description}`)
+    }
 
     const incomplete = imports.incomplete.get(file)
     if (incomplete) unknown(incomplete)
@@ -284,10 +287,8 @@ function uses(): Map<string, Set<string>> {
 }
 
 /**
- * Skips each check of a TypeScript file with an unresolved reference. A module that reaches such a
- * file may close a circle through the reference, so it skips its circle checks too. A file that
- * does not parse may call or reach into any module, so each module skips its interface and field
- * checks as well.
+ * An unknown edge can close a circle only through modules that reach its source. TypeScript
+ * also needs symbol resolution for type and field checks. Zig derives those from declarations.
  */
 function incompleteFiles(): void {
   const users = new Map<string, string[]>()
@@ -295,8 +296,10 @@ function incompleteFiles(): void {
     for (const other of to)
       users.set(other, [...(users.get(other) ?? []), from])
 
-  for (const [file, reason] of ts.incomplete) {
-    for (const lint of lints) skipped.get(lint)!.set(file, reason)
+  for (const [file, reason] of [...ts.incomplete, ...zigIncomplete]) {
+    const zig = zigIncomplete.has(file)
+    for (const lint of zig ? ['module-cycle'] : lints)
+      skipped.get(lint)!.set(file, reason)
 
     const reaching = [file]
     const seen = new Set(reaching)
@@ -307,7 +310,7 @@ function incompleteFiles(): void {
           reaching.push(from)
         }
     for (const module of reaching)
-      for (const lint of ['module-cycle', 'tangle'] as const)
+      for (const lint of zig ? ['module-cycle'] : ['module-cycle', 'tangle'])
         if (!skipped.get(lint)!.has(module))
           skipped.get(lint)!.set(module, `reaches ${file}: ${reason}`)
   }
@@ -630,9 +633,17 @@ function shallowModules(): void {
   const users = new Map(modules.map((module) => [module, new Set<string>()]))
   for (const [from, to] of graph)
     for (const module of to) users.get(module)!.add(from)
+  // Bound the widest possible interface if every unknown import pointed to this module.
+  const possibleCalls = new Set<string>()
+  for (const file of zigIncomplete.keys())
+    for (const call of sources.get(file)!.code.matchAll(/\b(\w+)\s*\(/g))
+      possibleCalls.add(call[1]!)
+
   for (const module of modules) {
     const names = defined.get(module)!
     if (names.size <= heldInMind) continue
+    const visible = imports.zigPublic.get(module) ?? names
+    if (visible.size <= heldInMind || visible.size * 2 < names.size) continue
     const callers = [...users.get(module)!]
     const code = files
       .filter((file) => callers.includes(moduleOf(file)))
@@ -640,12 +651,22 @@ function shallowModules(): void {
       .join('\n')
     const shown = ts.edges.has(module)
       ? [...ts.shown.get(module)!].filter((name) => names.has(name))
-      : [...names].filter(
+      : [...visible].filter(
           (name) =>
+            names.has(name) &&
             callers.some((caller) => !defined.get(caller)?.has(name)) &&
             new RegExp(`(?<![\\w])${name}\\s*\\(`).test(code),
         )
     const hidden = names.size - shown.length
+    if (imports.zigPublic.has(module) && zigIncomplete.size) {
+      const possible = [...visible].filter(
+        (name) => shown.includes(name) || possibleCalls.has(name),
+      ).length
+      if (possible > heldInMind && possible * 2 >= names.size)
+        skipped
+          .get('shallow-module')!
+          .set(module, 'unresolved Zig imports may expose more functions')
+    }
     if (ts.edges.has(module) && ts.unknownCall)
       skipped.get('shallow-module')!.set(module, ts.unknownCall)
     if (shown.length > heldInMind && hidden <= shown.length)

@@ -128,6 +128,37 @@ test.test(
 )
 
 test.test(
+  'Zig limits unknown build imports to possible cycles and callers',
+  () =>
+    project((cwd) => {
+      const api = Array.from({ length: 8 }, (_, i) => `f${i}`)
+      const calls = api.map((name) => `dep.${name}();`).join(' ')
+      write(cwd, {
+        'api.zig': api.map((name) => `pub fn ${name}() void {}`).join('\n'),
+        'private.zig': api.map((name) => `fn ${name}() void {}`).join('\n'),
+        'entry.zig': 'const caller = @import("caller.zig");',
+        'caller.zig': `const dep = @import("backend"); fn run() void { ${calls} }`,
+        'leaf.zig': 'pub fn read() void {}',
+      })
+      const uncertain = measure(cwd, 0)
+      assert.equal(uncertain.item('module-cycle', 'entry.zig').value, null)
+      assert.equal(uncertain.item('module-cycle', 'caller.zig').value, null)
+      assert.equal(uncertain.item('module-cycle', 'api.zig').value, true)
+      assert.equal(uncertain.item('shallow-module', 'leaf.zig').value, true)
+      assert.equal(uncertain.item('shallow-module', 'api.zig').value, null)
+
+      write(cwd, {
+        'caller.zig': `const dep = @import("api.zig"); const other = @import("private.zig"); fn run() void { ${calls} }`,
+        'entry.zig': 'const unknown = @import("backend");',
+      })
+      const confirmed = measure(cwd, 1)
+      assert.equal(confirmed.item('shallow-module', 'api.zig').value, false)
+      assert.equal(confirmed.item('shallow-module', 'private.zig').value, true)
+      assert.equal(confirmed.item('module-cycle', 'caller.zig').value, true)
+    }),
+)
+
+test.test(
   'TypeScript reads asset and ambient imports, and skips only what an unresolved import affects',
   () =>
     project((cwd) => {
