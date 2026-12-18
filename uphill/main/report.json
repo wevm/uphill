@@ -16,7 +16,7 @@
           "description": null,
           "kind": "size",
           "unit": "B",
-          "value": 3007056,
+          "value": 3007072,
           "item": null,
           "score": 94,
           "target": 3500000,
@@ -51,7 +51,7 @@
       "title": "Speed",
       "subject": null,
       "description": null,
-      "score": 100,
+      "score": 99,
       "rounds": 5,
       "metrics": [
         {
@@ -60,9 +60,9 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 606000,
+          "value": 726000,
           "item": null,
-          "score": 99,
+          "score": 97,
           "target": 1000000,
           "default": 1000000,
           "note": null,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 1605000,
+          "value": 1659000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -24929,7 +24929,7 @@
       "title": "Commits",
       "subject": null,
       "description": null,
-      "score": 98,
+      "score": 97,
       "rounds": 1,
       "metrics": [
         {
@@ -24948,6 +24948,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "ead4c31",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "fbd02d5",
               "value": true,
@@ -25238,12 +25244,6 @@
             },
             {
               "name": "e914840",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "78a7f33",
               "value": true,
               "target": null,
               "note": null
@@ -25267,6 +25267,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "ead4c31",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "fbd02d5",
               "value": true,
               "target": null,
@@ -25556,12 +25562,6 @@
             },
             {
               "name": "e914840",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "78a7f33",
               "value": true,
               "target": null,
               "note": null
@@ -25585,6 +25585,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "ead4c31",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "fbd02d5",
               "value": true,
               "target": null,
@@ -25874,12 +25880,6 @@
             },
             {
               "name": "e914840",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "78a7f33",
               "value": true,
               "target": null,
               "note": null
@@ -25915,6 +25915,12 @@
               "note": "header must not be longer than 100 characters, current length is 114: feat: add footprint, speed, coverage, types, call-types, type-coverage, and fuzz categories to the typescript pack"
             },
             {
+              "name": "ead4c31",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "fbd02d5",
               "value": true,
               "target": null,
@@ -26192,12 +26198,6 @@
             },
             {
               "name": "7a2f0f1",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "78a7f33",
               "value": true,
               "target": null,
               "note": null
@@ -26221,6 +26221,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "ead4c31",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "fbd02d5",
               "value": true,
               "target": null,
@@ -26510,12 +26516,6 @@
             },
             {
               "name": "e914840",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "78a7f33",
               "value": true,
               "target": null,
               "note": null
@@ -26539,6 +26539,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "ead4c31",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "fbd02d5",
               "value": true,
               "target": null,
@@ -26828,12 +26834,6 @@
             },
             {
               "name": "e914840",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "78a7f33",
               "value": true,
               "target": null,
               "note": null
@@ -27085,10 +27085,10 @@
               "note": null
             },
             {
-              "name": "78a7f33",
-              "value": true,
+              "name": "ead4c31",
+              "value": null,
               "target": null,
-              "note": null
+              "note": "no known verb form for the opening word: version"
             },
             {
               "name": "86db416",
@@ -27242,41 +27242,16 @@
           "description": "Write each changeset as one sentence that opens with a past-tense verb, such as \"Added\".",
           "kind": "check",
           "unit": null,
-          "value": 1,
+          "value": null,
           "item": null,
-          "score": 100,
+          "score": null,
           "target": null,
           "default": null,
-          "note": null,
+          "note": "no changesets",
           "better": "lower",
           "weight": 1,
           "rollup": null,
-          "items": [
-            {
-              "name": ".changeset/exclude-items.md",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": ".changeset/tigerstyle-object-members.md",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": ".changeset/zig-imports.md",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": ".changeset/report-trends-linear-parse.md",
-              "value": null,
-              "target": null,
-              "note": "no known verb form for the opening word: parsed"
-            }
-          ]
+          "items": []
         },
         {
           "name": "tracked-output",
@@ -27300,16 +27275,6 @@
   ],
   "opportunities": [
     {
-      "category": "architecture",
-      "subject": null,
-      "metric": "dynamic-imports",
-      "item": null,
-      "items": 8,
-      "value": false,
-      "target": true,
-      "gain": 1
-    },
-    {
       "category": "commits",
       "subject": null,
       "metric": "fix-tests",
@@ -27325,6 +27290,16 @@
       "metric": "fix-tests",
       "item": "ee76cd9",
       "items": 1,
+      "value": false,
+      "target": true,
+      "gain": 1
+    },
+    {
+      "category": "architecture",
+      "subject": null,
+      "metric": "dynamic-imports",
+      "item": null,
+      "items": 8,
       "value": false,
       "target": true,
       "gain": 1
