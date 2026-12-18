@@ -42,13 +42,15 @@ pub struct Line<'a> {
 pub fn parse(source: &str) -> Result<Vec<Line<'_>>, Error> {
     let mut lines = Vec::new();
     let mut start = 0;
+    let mut number: u32 = 1;
 
     for raw in source.split_inclusive('\n') {
         let text = raw.trim_end_matches(['\n', '\r']);
         if !text.trim().is_empty() {
-            lines.push(line(source, start, text)?);
+            lines.push(line(source, start, number, text)?);
         }
         start += raw.len();
+        number = number.saturating_add(1);
     }
 
     Ok(lines)
@@ -68,8 +70,8 @@ struct Field<'a> {
     text: Cow<'a, str>,
 }
 
-/// Parses one non-blank line that starts at byte `start` of `source`.
-fn line<'a>(source: &'a str, start: usize, text: &'a str) -> Result<Line<'a>, Error> {
+/// Parses one non-blank line that starts at byte `start` of `source` and is line `number`.
+fn line<'a>(source: &'a str, start: usize, number: u32, text: &'a str) -> Result<Line<'a>, Error> {
     let mut fields = fields(source, start, text)?;
 
     // A first field that ends with `:` names the subject. Metric names cannot hold `:`.
@@ -222,7 +224,18 @@ fn line<'a>(source: &'a str, start: usize, text: &'a str) -> Result<Line<'a>, Er
 
     Ok(Line {
         item: item.map(|item| item.text.clone()),
-        location: Location::of(source, metric.offset),
+        // `Location::of` scans the source up to the offset, which made a parse quadratic.
+        location: Location {
+            column: u32::try_from(
+                text.get(..metric.offset - start)
+                    .unwrap_or_default()
+                    .chars()
+                    .count()
+                    + 1,
+            )
+            .unwrap_or(u32::MAX),
+            line: number,
+        },
         metric: name,
         note: note.map(|note| note.text.clone()),
         subject,
