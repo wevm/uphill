@@ -1,5 +1,14 @@
 # uphill
 
+## 0.0.15
+
+### Patch Changes
+
+- f9b3070: Added a top-level `exclude` key that drops every line whose item matches one of its patterns, such as `site/*`.
+- fbd02d5: Parsed each metric line's location from its line number instead of rescanning the text before it, so writing the report's trends from a project's earlier notes took 0.7 seconds instead of 42 for zembed's style category.
+- ef98914: Stopped the TigerStyle pack's recursion check from reading an object property's call to the outer binding of the same name, such as `{ dispose: () => dispose(client) }`, as a self-call.
+- a70548c: Limited Deslop's skips for unresolved Zig imports to affected checks and excluded private Zig functions from the public interface count.
+
 ## 0.0.14
 
 ### Patch Changes
