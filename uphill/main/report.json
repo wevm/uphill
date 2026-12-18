@@ -16,7 +16,7 @@
           "description": null,
           "kind": "size",
           "unit": "B",
-          "value": 3006544,
+          "value": 3007056,
           "item": null,
           "score": 94,
           "target": 3500000,
@@ -51,7 +51,7 @@
       "title": "Speed",
       "subject": null,
       "description": null,
-      "score": 98,
+      "score": 100,
       "rounds": 5,
       "metrics": [
         {
@@ -60,9 +60,9 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 812000,
+          "value": 606000,
           "item": null,
-          "score": 95,
+          "score": 99,
           "target": 1000000,
           "default": 1000000,
           "note": null,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 1778000,
+          "value": 1605000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -6432,6 +6432,12 @@
               "note": null
             },
             {
+              "name": "crates/cli/tests/.cli.rs.pending-snap",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "crates/cli/tests/cli.rs",
               "value": true,
               "target": null,
@@ -6781,6 +6787,12 @@
             },
             {
               "name": "crates/engine/src/value.rs",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "crates/engine/tests/.check.rs.pending-snap",
               "value": true,
               "target": null,
               "note": null
@@ -24937,6 +24949,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "fbd02d5",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "a70548c",
               "value": true,
               "target": null,
@@ -25226,12 +25244,6 @@
             },
             {
               "name": "78a7f33",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "347e221",
               "value": true,
               "target": null,
               "note": null
@@ -25255,6 +25267,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "fbd02d5",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "a70548c",
               "value": true,
               "target": null,
@@ -25544,12 +25562,6 @@
             },
             {
               "name": "78a7f33",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "347e221",
               "value": true,
               "target": null,
               "note": null
@@ -25573,6 +25585,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "fbd02d5",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "a70548c",
               "value": true,
               "target": null,
@@ -25862,12 +25880,6 @@
             },
             {
               "name": "78a7f33",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "347e221",
               "value": true,
               "target": null,
               "note": null
@@ -25903,6 +25915,12 @@
               "note": "header must not be longer than 100 characters, current length is 114: feat: add footprint, speed, coverage, types, call-types, type-coverage, and fuzz categories to the typescript pack"
             },
             {
+              "name": "fbd02d5",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "a70548c",
               "value": true,
               "target": null,
@@ -26180,12 +26198,6 @@
             },
             {
               "name": "78a7f33",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "347e221",
               "value": true,
               "target": null,
               "note": null
@@ -26209,6 +26221,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "fbd02d5",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "a70548c",
               "value": true,
               "target": null,
@@ -26498,12 +26516,6 @@
             },
             {
               "name": "78a7f33",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "347e221",
               "value": true,
               "target": null,
               "note": null
@@ -26527,6 +26539,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "fbd02d5",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "a70548c",
               "value": true,
               "target": null,
@@ -26819,12 +26837,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "347e221",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -26844,6 +26856,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "fbd02d5",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "a70548c",
               "value": true,
@@ -27068,12 +27086,6 @@
             },
             {
               "name": "78a7f33",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "347e221",
               "value": true,
               "target": null,
               "note": null
@@ -27152,9 +27164,9 @@
           "description": "Add or edit a test source file in each `fix:` commit.",
           "kind": "check",
           "unit": null,
-          "value": 0.8181818181818182,
+          "value": 0.8,
           "item": null,
-          "score": 82,
+          "score": 80,
           "target": null,
           "default": null,
           "note": null,
@@ -27221,12 +27233,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "347e221",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -27263,6 +27269,12 @@
               "value": true,
               "target": null,
               "note": null
+            },
+            {
+              "name": ".changeset/report-trends-linear-parse.md",
+              "value": null,
+              "target": null,
+              "note": "no known verb form for the opening word: parsed"
             }
           ]
         },
