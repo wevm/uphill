@@ -44,13 +44,15 @@ correctness:
   unbounded-streams:
     description:
       Pass `bufferingPolicy` to each `AsyncStream` and `AsyncThrowingStream`, such as
-      `.bufferingNewest(1)`, so a slow consumer cannot grow memory without bound.
+      `.bufferingNewest(1)`, so a slow consumer cannot grow memory without bound. Where every
+      element must arrive, write a comment beside the stream that names why.
   # The standard library: "Don't use a detached unstructured task if it's possible to model the
   # operation using structured concurrency features like child tasks" (Task+init.swift.gyb:260).
   detached-tasks:
     description:
       Use child tasks, `async let`, or `Task {}` instead of `Task.detached`, which drops the
-      caller's priority, task locals, and actor.
+      caller's priority, task locals, and actor. Where the task must leave the caller's actor,
+      write a comment beside it that names why.
   # The migration guide presents `MainActor.assumeIsolated` and `@preconcurrency` as tools for
   # incremental adoption (IncrementalAdoption.md:155-165 and :288-325). Each one moves a check
   # from the compiler to run time.

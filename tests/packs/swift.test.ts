@@ -88,6 +88,12 @@ public func stream() -> AsyncStream<Int> {
 
 /// The lock serializes every access.
 nonisolated(unsafe) var counter = 0
+
+/// The caller blocks its actor until the task ends, so the task must leave it.
+public func detach() { Task.detached { } }
+
+/// Every line must arrive, so the stream keeps them all.
+public func lines() -> AsyncStream<Int> { return AsyncStream { _ in } }
 `,
       'Sources/Sample/Risky.swift': `import Foundation
 
@@ -145,11 +151,11 @@ public let bare = 1
     assert.equal(results.get('print-calls Sources/Tool/main.swift'), 'pass')
     assert.equal(
       results.get(`unbounded-streams ${risky}`),
-      'fail line 9: AsyncStream without bufferingPolicy',
+      'fail line 9: AsyncStream without bufferingPolicy or a comment',
     )
     assert.equal(
       results.get(`detached-tasks ${risky}`),
-      'fail line 11: Task.detached',
+      'fail line 11: Task.detached without a comment',
     )
     assert.equal(
       results.get('isolation-escapes'),

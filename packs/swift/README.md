@@ -14,6 +14,8 @@ Each `Package.swift` and each tracked `.pbxproj` is a configuration item, as is 
 
 `print-calls` skips `main.swift`, `Package.swift`, files with `@main`, and files under `Examples`, `Snippets`, `Scripts`, `Benchmarks`, and `Plugins`. `force-unwraps` skips `@IBOutlet` lines. `final-classes` skips a class that another class in the project inherits from. `swift-testing` skips files that use `XCUIApplication` or `measure`.
 
+A comment on the same line or within the two lines above excuses `@unchecked Sendable`, `nonisolated(unsafe)`, `Task.detached`, and an unbounded stream. Some code needs them, such as a task that must leave a caller's actor that waits for it, or a stream whose consumer must receive every element.
+
 ## Requirements
 
 - **Bun and Git:** Bun runs the script, and Git lists the files. The pack has no dependencies to install.

@@ -177,9 +177,9 @@ function forceUnwraps(code: string, lineOf: (offset: number) => number) {
   return problems
 }
 
-/** Finds async streams that buffer without a bound. */
-function unboundedStreams(code: string, lineOf: (offset: number) => number) {
-  const problems: string[] = []
+/** Finds async streams that buffer without a bound, by offset and type name. */
+function unboundedStreams(code: string) {
+  const found: { index: number; kind: string }[] = []
   for (const match of code.matchAll(
     /\b(AsyncStream|AsyncThrowingStream)\b(\s*<[^>{(]*>)?(\s*\.\s*makeStream)?\s*([({])/g,
   )) {
@@ -198,11 +198,9 @@ function unboundedStreams(code: string, lineOf: (offset: number) => number) {
       )
     )
       continue
-    problems.push(
-      `line ${lineOf(match.index)}: ${match[1]} without bufferingPolicy`,
-    )
+    found.push({ index: match.index, kind: match[1]! })
   }
-  return problems
+  return found
 }
 
 /** Finds `public` and `open` declarations without a doc comment above their attributes. */
@@ -312,12 +310,19 @@ for (const [file, source] of lexed) {
         (m) => `${at(m.index)}: ${m[0].replace(/\s+/g, ' ')} without a comment`,
       ),
   })
-  check('unbounded-streams', { file, problems: unboundedStreams(code, lineOf) })
+  check('unbounded-streams', {
+    file,
+    problems: unboundedStreams(code)
+      .filter((s) => !commented(s.index))
+      .map(
+        (s) => `${at(s.index)}: ${s.kind} without bufferingPolicy or a comment`,
+      ),
+  })
   check('detached-tasks', {
     file,
-    problems: matches(/\bTask(?:\s*<[^>]*>)?\s*\.\s*detached\b/g).map(
-      (m) => `${at(m.index)}: Task.detached`,
-    ),
+    problems: matches(/\bTask(?:\s*<[^>]*>)?\s*\.\s*detached\b/g)
+      .filter((m) => !commented(m.index))
+      .map((m) => `${at(m.index)}: Task.detached without a comment`),
   })
   for (const m of matches(/\bassumeIsolated\b|@preconcurrency\b/g))
     escapes.push(`${file}:${lineOf(m.index)}`)
