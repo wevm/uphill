@@ -60,7 +60,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 1000000,
+          "value": 975000,
           "item": null,
           "score": 90,
           "target": 1000000,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 2051000,
+          "value": 2044000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -8601,7 +8601,7 @@
               "name": "packs/swift/metrics/swift.ts",
               "value": false,
               "target": null,
-              "note": "line 124: string[] (and 1 more)"
+              "note": "line 117: string[] (and 1 more)"
             },
             {
               "name": ".agents/uphill/metrics/speed.ts",
@@ -26341,6 +26341,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "590ec69",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "3fb5cf5",
               "value": true,
               "target": null,
@@ -26630,12 +26636,6 @@
             },
             {
               "name": "582ab67",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "fe1852c",
               "value": true,
               "target": null,
               "note": null
@@ -26659,6 +26659,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "590ec69",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "3fb5cf5",
               "value": true,
               "target": null,
@@ -26948,12 +26954,6 @@
             },
             {
               "name": "582ab67",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "fe1852c",
               "value": true,
               "target": null,
               "note": null
@@ -26977,6 +26977,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "590ec69",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "3fb5cf5",
               "value": true,
               "target": null,
@@ -27266,12 +27272,6 @@
             },
             {
               "name": "582ab67",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "fe1852c",
               "value": true,
               "target": null,
               "note": null
@@ -27301,6 +27301,12 @@
               "note": "header must not be longer than 100 characters, current length is 109: feat: score the compared revision in comparison.scores and show main and PR gauges in the action comment (#8)"
             },
             {
+              "name": "590ec69",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "3fb5cf5",
               "value": true,
               "target": null,
@@ -27584,12 +27590,6 @@
             },
             {
               "name": "582ab67",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "fe1852c",
               "value": true,
               "target": null,
               "note": null
@@ -27613,6 +27613,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "590ec69",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "3fb5cf5",
               "value": true,
               "target": null,
@@ -27902,12 +27908,6 @@
             },
             {
               "name": "582ab67",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "fe1852c",
               "value": true,
               "target": null,
               "note": null
@@ -27931,6 +27931,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "590ec69",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "3fb5cf5",
               "value": true,
               "target": null,
@@ -28223,12 +28229,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "fe1852c",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -28248,6 +28248,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "590ec69",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "3fb5cf5",
               "value": true,
@@ -28472,12 +28478,6 @@
             },
             {
               "name": "caab031",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "fe1852c",
               "value": true,
               "target": null,
               "note": null
