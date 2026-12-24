@@ -123,26 +123,15 @@ public let bare = 1
     const clean = 'Sources/Sample/Clean.swift'
     const risky = 'Sources/Sample/Risky.swift'
     for (const metric of [
-      'force-try',
-      'force-cast',
-      'force-unwraps',
       'unchecked-sendable',
       'unbounded-streams',
       'detached-tasks',
       'print-calls',
       'final-classes',
       'shorthand-binding',
-      'public-docs',
-      'doc-comment-style',
     ])
       assert.equal(results.get(`${metric} ${clean}`), 'pass', metric)
 
-    assert.equal(results.get(`force-try ${risky}`), 'fail line 5: try!')
-    assert.equal(results.get(`force-cast ${risky}`), 'fail line 6: as!')
-    assert.equal(
-      results.get(`force-unwraps ${risky}`),
-      'fail line 7: force unwrap',
-    )
     assert.equal(
       results.get(`shorthand-binding ${risky}`),
       'fail line 8: let value = value',
@@ -169,14 +158,6 @@ public let bare = 1
       results.get(`final-classes ${risky}`),
       'fail line 3: class Plain is not final',
     )
-    assert.equal(
-      results.get(`doc-comment-style ${risky}`),
-      'fail line 15: /** */ doc comment',
-    )
-    assert.equal(
-      results.get(`public-docs ${risky}`),
-      'fail line 4: func risky; line 17: let bare',
-    )
 
     assert.equal(
       results.get('swift-testing Tests/SampleTests/NewTests.swift'),
@@ -192,7 +173,7 @@ public let bare = 1
       'fail line 2: Task.sleep',
     )
     assert.equal(
-      results.get('force-try Tests/SampleTests/OldTests.swift'),
+      results.get('print-calls Tests/SampleTests/OldTests.swift'),
       undefined,
     )
 
@@ -212,7 +193,7 @@ public let bare = 1
 
 test.test('skips every source metric without Swift files', () => {
   const results = measure({ 'README.md': '# Empty\n' })
-  assert.equal(results.get('force-try'), 'skip no tracked Swift files')
+  assert.equal(results.get('print-calls'), 'skip no tracked Swift files')
   assert.equal(
     results.get('language-mode'),
     'skip no Package.swift or Xcode project',

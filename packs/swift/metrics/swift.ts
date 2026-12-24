@@ -1,6 +1,7 @@
 /**
  * Measures Swift conventions in Git-tracked Swift source, package manifests, and Xcode settings.
- * swift-format reports formatting, and a lexer that blanks comments and strings reads the rest.
+ * swift-format reports formatting and the lint rules the project's `.swift-format` enables, and a
+ * lexer that blanks comments and strings reads the rest.
  * @module
  */
 import * as fs from 'node:fs'
@@ -106,8 +107,21 @@ declare namespace check {
 }
 
 /** Runs swift-format's linter and groups its findings by file, or names why it did not run. */
+/** Names the category of each swift-format rule that is not about layout. */
+const lintRules = new Map([
+  ['AllPublicDeclarationsHaveDocumentation', 'doc-rules'],
+  ['BeginDocumentationCommentWithOneLineSummary', 'doc-rules'],
+  ['NeverForceUnwrap', 'safety-rules'],
+  ['NeverUseForceTry', 'safety-rules'],
+  ['NeverUseImplicitlyUnwrappedOptionals', 'safety-rules'],
+  ['UseTripleSlashForDocumentationComments', 'doc-rules'],
+  ['ValidateDocumentationComments', 'doc-rules'],
+])
+const lintMetrics = ['formatted', 'safety-rules', 'doc-rules'] as const
+
+/** Runs `swift format lint`, and groups each file's findings by the metric their rule feeds. */
 function formatting() {
-  const failures = new Map<string, readonly string[]>()
+  const failures = new Map<string, Map<string, string[]>>()
   if (!sources.length) return { failures }
   const commands = [
     ['swift', 'format'],
@@ -136,12 +150,16 @@ function formatting() {
       },
     )
     for (const line of run.stderr.toString().split('\n')) {
-      const match = /^(.+?):(\d+):\d+: (?:warning|error): (.*)$/.exec(line)
+      const match =
+        /^(.+?):(\d+):\d+: (?:warning|error): (?:\[(\w+)\] )?(.*)$/.exec(line)
       if (!match) continue
       const file = path.relative(process.cwd(), path.resolve(match[1]!))
-      failures.set(file, [
-        ...(failures.get(file) ?? []),
-        `line ${match[2]}: ${match[3]}`,
+      const metric = lintRules.get(match[3] ?? '') ?? 'formatted'
+      const byMetric = failures.get(file) ?? new Map<string, string[]>()
+      failures.set(file, byMetric)
+      byMetric.set(metric, [
+        ...(byMetric.get(metric) ?? []),
+        `line ${match[2]}: ${match[3] ? `[${match[3]}] ` : ''}${match[4]}`,
       ])
     }
   }
@@ -157,24 +175,6 @@ function bases(texts: Map<string, Lexer.Source>) {
     ))
       found.add(match[1]!)
   return found
-}
-
-/** Finds force unwraps and implicitly unwrapped optionals, outside `@IBOutlet` lines. */
-function forceUnwraps(code: string, lineOf: (offset: number) => number) {
-  const problems: string[] = []
-  for (const match of code.matchAll(/([\w)\]>?])!(?!=)/g)) {
-    const before = code.slice(Math.max(0, match.index - 3), match.index + 1)
-    if (/(?:^|\W)(?:try|as)$/.test(before) || /\btry$|\bas$/.test(before))
-      continue
-    const lineStart = code.lastIndexOf('\n', match.index) + 1
-    const lineEnd = code.indexOf('\n', match.index)
-    if (
-      /@IBOutlet/.test(code.slice(lineStart, lineEnd < 0 ? undefined : lineEnd))
-    )
-      continue
-    problems.push(`line ${lineOf(match.index)}: force unwrap`)
-  }
-  return problems
 }
 
 /** Finds async streams that buffer without a bound, by offset and type name. */
@@ -203,30 +203,6 @@ function unboundedStreams(code: string) {
   return found
 }
 
-/** Finds `public` and `open` declarations without a doc comment above their attributes. */
-function undocumented(source: Lexer.Source) {
-  const rows = source.code.split('\n')
-  const docEnds = new Set(
-    source.comments
-      .filter((c) => c.kind === '///' || c.kind === '/**')
-      .map((c) => c.end),
-  )
-  const problems: string[] = []
-  rows.forEach((row, index) => {
-    const match =
-      /^\s*(?:@\w+(?:\([^)]*\))?\s+)*(?:public|open)\s+(?:(?:static|class|final|mutating|nonmutating|convenience|required|nonisolated|dynamic|lazy|indirect|weak|unowned)\s+)*(func|var|let|init|subscript|struct|class|enum|protocol|actor|typealias|macro)\b\s*(\w*)/.exec(
-        row,
-      )
-    if (!match || /\boverride\b/.test(row)) return
-    let above = index - 1
-    while (above >= 0 && /^\s*@\w+(?:\([^)]*\))?\s*$/.test(rows[above]!))
-      above--
-    if (!docEnds.has(above + 1))
-      problems.push(`line ${index + 1}: ${match[1]} ${match[2] ?? ''}`.trim())
-  })
-  return problems
-}
-
 const fmt = formatting()
 const lexed = new Map(
   sources.map((file) => [file, Lexer.lex(fs.readFileSync(file, 'utf8'))]),
@@ -236,18 +212,13 @@ const escapes: string[] = []
 
 if (!sources.length)
   for (const metric of [
-    'formatted',
-    'force-try',
-    'force-cast',
-    'force-unwraps',
+    ...lintMetrics,
     'unchecked-sendable',
     'unbounded-streams',
     'detached-tasks',
     'print-calls',
     'final-classes',
     'shorthand-binding',
-    'public-docs',
-    'doc-comment-style',
   ])
     emit(metric, { note: 'no tracked Swift files', value: 'skip' })
 
@@ -258,18 +229,12 @@ for (const [file, source] of lexed) {
   const test = tests.test(file)
   const matches = (pattern: RegExp) => [...code.matchAll(pattern)]
 
-  check('formatted', {
-    file,
-    problems: fmt.failures.get(file) ?? [],
-    unavailable: fmt.unavailable,
-  })
-  check('doc-comment-style', {
-    file,
-    problems: source.comments
-      .filter((c) => c.kind === '/**')
-      .map((c) => `line ${c.line}: /** */ doc comment`),
-  })
-
+  for (const metric of lintMetrics)
+    check(metric, {
+      file,
+      problems: fmt.failures.get(file)?.get(metric) ?? [],
+      unavailable: fmt.unavailable,
+    })
   if (test) {
     const xctest = /^\s*(?:@testable\s+)?import\s+XCTest\b/m.test(code)
     const needsXCTest = /\bXCUIApplication\b|\bmeasure\s*(?:\(|\{)/.test(code)
@@ -285,16 +250,6 @@ for (const [file, source] of lexed) {
     })
     continue
   }
-
-  check('force-try', {
-    file,
-    problems: matches(/\btry!/g).map((m) => `${at(m.index)}: try!`),
-  })
-  check('force-cast', {
-    file,
-    problems: matches(/\bas!/g).map((m) => `${at(m.index)}: as!`),
-  })
-  check('force-unwraps', { file, problems: forceUnwraps(code, lineOf) })
 
   const commented = (offset: number) => {
     const line = lineOf(offset)
@@ -350,7 +305,6 @@ for (const [file, source] of lexed) {
       /(?:\bif|\bguard|\bwhile|,)\s*(let|var)\s+(\w+)\s*=\s*\2\s*(?=,|\{|\belse\b)/g,
     ).map((m) => `${at(m.index)}: ${m[1]} ${m[2]} = ${m[2]}`),
   })
-  check('public-docs', { file, problems: undocumented(source) })
 }
 
 if (sources.length)
