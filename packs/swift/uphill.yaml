@@ -3,8 +3,9 @@
 # swift-argument-parser, Vapor, NetNewsWire, CotEditor, and Ghostty's macOS app. swift-format
 # reports formatting and its lint rules, and a lexer that blanks comments and strings reads the
 # rest. The pack checks nothing that swift-format has a rule for: a project turns on the rules it
-# follows, such as NeverForceUnwrap, in its `.swift-format`. Each finding names its rule, and
-# `formatted`, `safety-rules`, and `doc-rules` split the findings by rule. Each source
+# follows, such as NeverForceUnwrap, in its `.swift-format`. `formatted` counts the formatter's
+# findings, and `lint` counts the findings of the rules that `swift format dump-configuration`
+# lists. Each source
 # file, manifest, or Xcode project is an item, and tests count only for the testing category.
 #
 # The comment above each metric names the source of its rule. Revisions read:
@@ -18,14 +19,14 @@
 run: bun metrics/swift.ts
 
 correctness:
-  # swift-format's NeverForceUnwrap, NeverUseForceTry, and NeverUseImplicitlyUnwrappedOptionals
-  # are opt-in, and skip tests. swift-argument-parser turns them on, and swift-nio, swift-log, and
-  # swift-async-algorithms turn them off, so each project decides in its `.swift-format`.
-  safety-rules:
+  # swift-format's lint rules, such as NeverForceUnwrap, NeverUseForceTry, and
+  # AllPublicDeclarationsHaveDocumentation. Many are opt-in: swift-argument-parser turns the force
+  # rules on, and swift-nio, swift-log, and swift-async-algorithms turn them off, so each project
+  # decides in its `.swift-format`.
+  lint:
     description:
-      Make sure swift-format's NeverForceUnwrap, NeverUseForceTry, and
-      NeverUseImplicitlyUnwrappedOptionals report nothing, where the project's `.swift-format`
-      turns them on.
+      Make sure swift-format's lint rules report nothing on each Swift file, with the rules the
+      project's `.swift-format` turns on.
   # The migration guide: use `nonisolated(unsafe)` "only ... when you are carefully guarding all
   # access to the variable with an external synchronization mechanism", with a comment naming
   # the lock (CommonProblems.md:106-117). `@unchecked Sendable` "must be used with caution"
@@ -61,9 +62,7 @@ style:
   # swift-nio, swift-log, swift-collections, swift-async-algorithms, swift-argument-parser, and
   # Vapor commit a .swift-format file, and swift-nio's CI enforces it (CONTRIBUTING.md:84-101).
   formatted:
-    description:
-      Make sure `swift format lint` reports nothing on each Swift file, with the rules the
-      project's `.swift-format` turns on. `safety-rules` and `doc-rules` count their own rules.
+    description: Make sure `swift format lint` reports no formatting finding on each Swift file. `lint` counts the findings of its lint rules.
   format-config:
     description: Commit a .swift-format file, so every editor and CI run formats alike.
   # swift-log is the server logging API, and Apple's apps log through `os.Logger`: NetNewsWire
@@ -84,17 +83,6 @@ style:
   # SwiftLint's `shorthand_optional_binding`.
   shorthand-binding:
     description: Write `if let name` and `guard let name`, not `if let name = name`.
-
-documentation:
-  # swift-format's UseTripleSlashForDocumentationComments is on by default.
-  # AllPublicDeclarationsHaveDocumentation, BeginDocumentationCommentWithOneLineSummary, and
-  # ValidateDocumentationComments are opt-in, and swift-testing's style guide asks for
-  # documentation on most symbols (Documentation/StyleGuide.md).
-  doc-rules:
-    description:
-      Make sure swift-format's documentation rules report nothing, such as
-      UseTripleSlashForDocumentationComments and the opt-in
-      AllPublicDeclarationsHaveDocumentation.
 
 testing:
   # Swift Testing ships with Swift 6. Every test file imports it in swift-log (18), Vapor (62),

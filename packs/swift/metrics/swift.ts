@@ -106,20 +106,13 @@ declare namespace check {
   }
 }
 
-/** Runs swift-format's linter and groups its findings by file, or names why it did not run. */
-/** Names the category of each swift-format rule that is not about layout. */
-const lintRules = new Map([
-  ['AllPublicDeclarationsHaveDocumentation', 'doc-rules'],
-  ['BeginDocumentationCommentWithOneLineSummary', 'doc-rules'],
-  ['NeverForceUnwrap', 'safety-rules'],
-  ['NeverUseForceTry', 'safety-rules'],
-  ['NeverUseImplicitlyUnwrappedOptionals', 'safety-rules'],
-  ['UseTripleSlashForDocumentationComments', 'doc-rules'],
-  ['ValidateDocumentationComments', 'doc-rules'],
-])
-const lintMetrics = ['formatted', 'safety-rules', 'doc-rules'] as const
+const lintMetrics = ['formatted', 'lint'] as const
 
-/** Runs `swift format lint`, and groups each file's findings by the metric their rule feeds. */
+/**
+ * Runs `swift format lint`, and groups each file's findings: a finding from one of the rules that
+ * `swift format dump-configuration` lists feeds `lint`, and the formatter's own findings feed
+ * `formatted`.
+ */
 function formatting() {
   const failures = new Map<string, Map<string, string[]>>()
   if (!sources.length) return { failures }
@@ -141,6 +134,15 @@ function formatting() {
   })
   if (!command)
     return { failures, unavailable: 'swift-format is not installed' }
+  const dump = Bun.spawnSync([...command, 'dump-configuration'], {
+    stderr: 'pipe',
+    stdout: 'pipe',
+  })
+  const rules = new Set(
+    Object.keys(
+      (JSON.parse(dump.stdout.toString()) as { rules?: object }).rules ?? {},
+    ),
+  )
   for (let i = 0; i < sources.length; i += 400) {
     const run = Bun.spawnSync(
       [...command, 'lint', ...sources.slice(i, i + 400)],
@@ -154,7 +156,7 @@ function formatting() {
         /^(.+?):(\d+):\d+: (?:warning|error): (?:\[(\w+)\] )?(.*)$/.exec(line)
       if (!match) continue
       const file = path.relative(process.cwd(), path.resolve(match[1]!))
-      const metric = lintRules.get(match[3] ?? '') ?? 'formatted'
+      const metric = rules.has(match[3] ?? '') ? 'lint' : 'formatted'
       const byMetric = failures.get(file) ?? new Map<string, string[]>()
       failures.set(file, byMetric)
       byMetric.set(metric, [
