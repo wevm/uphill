@@ -1,0 +1,126 @@
+# Swift conventions from Apple's Swift 6 migration guide and standard library, swift-format, and
+# the configurations of swift-nio, swift-log, swift-collections, swift-async-algorithms,
+# swift-argument-parser, Vapor, NetNewsWire, CotEditor, and Ghostty's macOS app. swift-format
+# reports formatting, and a lexer that blanks comments and strings reads the rest. Each source
+# file, manifest, or Xcode project is an item, and tests count only for the testing category.
+#
+# The comment above each metric names the source of its rule. Revisions read:
+# swiftlang/swift-migration-guide 8671f071, swiftlang/swift 6228f666, swiftlang/swift-format
+# 08bd0809, swiftlang/swift-testing 8e93ce7d, apple/swift-nio cb3283c6, apple/swift-log acdb8ecc,
+# apple/swift-collections c423e344, apple/swift-async-algorithms a3419f03, vapor/vapor 7bb6ad2c,
+# Ranchero-Software/NetNewsWire c3e1006b, coteditor/CotEditor b4609cad, ghostty-org/ghostty
+# 3b9972e4, pointfreeco/swift-composable-architecture e8f70e57.
+
+# Every category reads the lines of this one script, which runs once.
+run: bun metrics/swift.ts
+
+correctness:
+  # SwiftLint's default `force_try` rule, which Ghostty keeps on, and swift-format's
+  # NeverUseForceTry, which swift-argument-parser turns on. swift-log and Vapor have no `try!`.
+  force-try:
+    description: Handle or propagate each error. Write no `try!` outside tests.
+  # SwiftLint's default `force_cast` rule. Ghostty's app has no `as!`, and swift-collections has
+  # 5 in 92,000 lines. NetNewsWire and CotEditor turn the rule off and keep 62 and 50.
+  force-cast:
+    description: Cast with `as?` and handle the failure. Write no `as!` outside tests.
+  # NetNewsWire's CLAUDE.md: "Don't do force unwrapping of optionals." swift-format's
+  # NeverForceUnwrap and NeverUseImplicitlyUnwrappedOptionals, on in swift-argument-parser.
+  # `@IBOutlet` properties are exempt.
+  force-unwraps:
+    description:
+      Unwrap optionals with `guard let`, `if let`, or `??`, not `!`, and declare no implicitly
+      unwrapped optionals outside `@IBOutlet` properties.
+  # The migration guide: use `nonisolated(unsafe)` "only ... when you are carefully guarding all
+  # access to the variable with an external synchronization mechanism", with a comment naming
+  # the lock (CommonProblems.md:106-117). `@unchecked Sendable` "must be used with caution"
+  # (DataRaceSafety.md:575-582).
+  unchecked-sendable:
+    description:
+      Write a comment beside each `@unchecked Sendable` and `nonisolated(unsafe)` that names the
+      lock or queue that guards the state.
+  # The standard library defaults `bufferingPolicy` to `.unbounded` (AsyncStream.swift:301), so
+  # a slow consumer grows memory without limit. swift-async-algorithms sets it in 12 of its 23
+  # streams.
+  unbounded-streams:
+    description:
+      Pass `bufferingPolicy` to each `AsyncStream` and `AsyncThrowingStream`, such as
+      `.bufferingNewest(1)`, so a slow consumer cannot grow memory without bound.
+  # The standard library: "Don't use a detached unstructured task if it's possible to model the
+  # operation using structured concurrency features like child tasks" (Task+init.swift.gyb:260).
+  detached-tasks:
+    description:
+      Use child tasks, `async let`, or `Task {}` instead of `Task.detached`, which drops the
+      caller's priority, task locals, and actor.
+  # The migration guide presents `MainActor.assumeIsolated` and `@preconcurrency` as tools for
+  # incremental adoption (IncrementalAdoption.md:155-165 and :288-325). Each one moves a check
+  # from the compiler to run time.
+  isolation-escapes:
+    description:
+      Declare isolation with `@MainActor`, actors, and `Sendable` types. The baseline counts
+      `assumeIsolated` and `@preconcurrency` without a target, so each new one shows in review.
+
+style:
+  # swift-nio, swift-log, swift-collections, swift-async-algorithms, swift-argument-parser, and
+  # Vapor commit a .swift-format file, and swift-nio's CI enforces it (CONTRIBUTING.md:84-101).
+  formatted:
+    description: Make sure `swift format lint` reports nothing on each Swift file.
+  format-config:
+    description: Commit a .swift-format file, so every editor and CI run formats alike.
+  # swift-log is the server logging API, and Apple's apps log through `os.Logger`: NetNewsWire
+  # calls `Logger(` 53 times, and CotEditor prints nothing outside tests. Command-line tools,
+  # `main.swift`, and `@main` files may print.
+  print-calls:
+    description:
+      Log through `os.Logger` or swift-log, not `print`, `debugPrint`, or `NSLog`, outside tests
+      and command-line entry points.
+  # CotEditor's CONTRIBUTING.md: "Add `final` to classes ... by default." 335 of NetNewsWire's
+  # 343 classes, 62 of Vapor's 62, and 85 of TCA's 96 are final. The migration guide accepts a
+  # class as checked `Sendable` only if it is final (CommonProblems.md:694-705).
+  final-classes:
+    description:
+      Mark each class `final` unless it is `open` or another class in the project inherits
+      from it.
+  # SE-0345 added `if let x`. NetNewsWire's CLAUDE.md asks for it, and CotEditor turns on
+  # SwiftLint's `shorthand_optional_binding`.
+  shorthand-binding:
+    description: Write `if let name` and `guard let name`, not `if let name = name`.
+
+documentation:
+  # swift-testing's style guide: "Most symbols ... should be given markup-style documentation"
+  # (Documentation/StyleGuide.md). swift-format's AllPublicDeclarationsHaveDocumentation checks
+  # the same. Overrides are exempt.
+  public-docs:
+    description: Document each `public` and `open` declaration with a `///` comment.
+  # swift-format's UseTripleSlashForDocumentationComments, on in all seven .swift-format files
+  # read.
+  doc-comment-style:
+    description: Write doc comments with `///`, not `/** */`.
+
+testing:
+  # Swift Testing ships with Swift 6. Every test file imports it in swift-log (18), Vapor (62),
+  # and CotEditor (168), and NetNewsWire has 117 Swift Testing files to 17 XCTest files. UI tests
+  # and `measure` performance tests still need XCTest.
+  swift-testing:
+    description:
+      Write tests with Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest, except
+      UI tests and performance tests.
+  # Swift Testing confirms an event with a `Confirmation` (Testing.docc/Expectations.md:23). A
+  # fixed sleep passes or fails with the machine's speed.
+  test-sleeps:
+    description: Make tests await a result or a `confirmation`, not `Task.sleep` or `sleep`.
+
+configuration:
+  # The migration guide moves projects to the Swift 6 language mode, which checks data races at
+  # compile time (MigrationStrategy.md). swift-tools-version 6 defaults packages to it.
+  language-mode:
+    description:
+      Build every target in the Swift 6 language mode, with swift-tools-version 6 or later and
+      `SWIFT_VERSION` 6 in Xcode.
+  # Of the twelve projects read, eight enable MemberImportVisibility, six ExistentialAny, six
+  # NonisolatedNonsendingByDefault, and five InferIsolatedConformances, among them swift-log,
+  # Vapor, swift-testing, and CotEditor. Approachable Concurrency covers the last two.
+  upcoming-features:
+    description:
+      Enable the upcoming features `MemberImportVisibility`, `ExistentialAny`,
+      `NonisolatedNonsendingByDefault`, and `InferIsolatedConformances` in each package and
+      Xcode project.

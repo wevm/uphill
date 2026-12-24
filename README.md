@@ -102,10 +102,12 @@ The [`packs/`](packs) directory of this repository has these packs:
 | [`deslop`](packs/deslop) | Module cycles across six languages, plus architecture checks where the pack can resolve types and callers |
 | [`git`](packs/git) | Commit messages and repository hygiene |
 | [`rust`](packs/rust) | Lints, formatting, docs, panics, `unsafe`, tests, and manifests in Rust |
+| [`swift`](packs/swift) | Formatting, force unwraps, concurrency escapes, docs, Swift Testing, and Swift 6 settings in Swift |
 | [`tigerstyle`](packs/tigerstyle) | TigerStyle limits: function length, line length, recursion, and assertions |
 | [`typescript`](packs/typescript) | Types, imports, modules, docs, and tests in TypeScript, and a library's bundle size, speed, type cost, and fuzzing |
 | [`web`](packs/web) | Accessibility, best practices, focus and motion styles, and asset sizes |
 | [`writing-docs`](packs/writing-docs) | Prose in Markdown: sentence and paragraph length, voice, word choice, and heading case |
+| [`zig`](packs/zig) | Formatting, names, error handling, allocators, docs, and `build.zig.zon` in Zig |
 
 [Packs](docs/guides/packs.md) explains how to override targets, pick categories, and write a pack.
 

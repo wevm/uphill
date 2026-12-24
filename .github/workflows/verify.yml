@@ -30,6 +30,12 @@ jobs:
       - name: Run tests
         run: cargo test --workspace --all-features
 
+      # The zig pack's test runs `zig fmt` when Zig is on PATH.
+      - name: Install Zig
+        run: |
+          curl -sSfL https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.17.1" >> "$GITHUB_PATH"
+
       - name: Verify pack measurements
         run: |
           for lock in packs/*/bun.lock; do bun install --cwd "${lock%/*}" --frozen-lockfile --ignore-scripts; done

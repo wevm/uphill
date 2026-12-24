@@ -1,0 +1,94 @@
+# Zig conventions from the Zig style guide, TigerBeetle, Ghostty, ZLS, and the Zig standard
+# library. `zig fmt` reports formatting, and a lexer that blanks comments and string literals reads
+# the rest. Each source file or manifest is an item.
+#
+# The comment above each metric names the source of its rule. Revisions read: ziglang/zig
+# 18ce961f (doc/langref.html.in, lib/init), tigerbeetle/tigerbeetle aea893f0 and 2f45ef6d^ for
+# src/tidy.zig, ghostty-org/ghostty 3b9972e4, zigtools/zls ceb8d3f6, mitchellh/libxev 451a2bc0.
+
+# Every category reads the lines of this one script, which runs once.
+run: bun metrics/zig.ts
+
+correctness:
+  # TigerBeetle's tidy bans `== error.` and `!= error.` as a language footgun, with the
+  # replacement "switch to avoid silent anyerror upcast" (src/tidy.zig:329-331 at 2f45ef6d^). A
+  # switch over the set fails to compile when the set changes.
+  error-comparisons:
+    description:
+      Match an error with `switch`, not `== error.Name`, which widens the error to `anyerror`
+      and compiles after the set changes.
+  # TigerStyle: "All errors must be handled" (docs/TIGER_STYLE.md:213), and "always say why"
+  # (docs/TIGER_STYLE.md:219).
+  swallowed-errors:
+    description:
+      Handle each error. Write `catch {}` only where dropping the error is correct, with a
+      comment on the line or above it that says why.
+  # Zeptos and Zembed AGENTS.md (Errors): "Use named error sets at public boundaries, never
+  # `anyerror`", after matklad's "Error Codes for Control Flow" (2025-11-06).
+  error-boundaries:
+    description: Return a named error set from each `pub fn`, not `anyerror`.
+  # The language reference, Choosing an Allocator: libraries take an `Allocator` parameter. fx
+  # and Zeptos AGENTS.md: "Never use a global allocator". `main` files, tests, and build.zig are
+  # exempt.
+  global-allocators:
+    description:
+      Take an `std.mem.Allocator` parameter. Reach for `std.heap.page_allocator`,
+      `c_allocator`, or `smp_allocator` only in `main`, tests, and build.zig.
+
+style:
+  # The Zig, Ghostty (AGENTS.md "zig fmt ."), TigerBeetle, and ZLS CI all run `zig fmt --check`.
+  formatted:
+    description: Format each Zig file with `zig fmt`.
+  # The language reference, Style Guide, Names: camelCase functions, TitleCase types and
+  # functions that return `type`. TigerBeetle names functions in snake_case, and a project that
+  # follows it drops this metric.
+  naming:
+    description:
+      Name functions in camelCase, and types and functions that return `type` in TitleCase.
+      Keep C names in `extern` and `export` functions.
+  # The language reference, Style Guide, Names: a file with top-level fields is a type and takes
+  # TitleCase, and other files take snake_case, as `std/ArrayList.zig` and `std/mem.zig` do.
+  file-names:
+    description:
+      Name a file in TitleCase when it has top-level fields, as a struct does, and in
+      snake_case otherwise.
+  # TigerBeetle logs through `std.log.scoped` in 70 places and Ghostty in 195. Each prints a
+  # level and a scope that a program filters, where `std.debug.print` writes stderr unconditionally.
+  debug-prints:
+    description:
+      Log through `std.log.scoped` outside tests. Use `std.debug.print` only in tests, build.zig,
+      and `main` files.
+
+architecture:
+  # TigerBeetle's tidy reports private declarations that nothing uses (src/tidy.zig:582 at
+  # 2f45ef6d^), since lazy analysis means the compiler never reads them.
+  dead-declarations:
+    description:
+      Delete private container-level declarations that nothing in the file uses, such as an
+      unused import. The compiler skips them without a warning.
+
+documentation:
+  # Every file of ZLS but six, all 1,398 of Roc's, and all of Zeptos's and Zembed's open with a
+  # `//!` comment. The language reference, Top-Level Doc Comments: a `//!` comment "documents the
+  # type which owns the containing Namespace", and a file is one.
+  module-docs:
+    description: Start each Zig file with a `//!` comment that describes the module's responsibility.
+  # The standard library documents its public API with `///`, which `zig build-lib -femit-docs`
+  # and ZLS show. The style guide asks for "assume" and "assert" in doc comments to name invariants.
+  public-docs:
+    description:
+      Document each `pub` declaration with a `///` comment. Re-exports, `main`, and `build`
+      need none.
+
+configuration:
+  # `zig init` writes `.minimum_zig_version` (lib/init/build.zig.zon:28). Zig does not enforce
+  # it, so Ghostty (build.zig:19-22) and ZLS (build.zig:6) read it in build.zig and compare.
+  zig-version:
+    description:
+      Declare `.minimum_zig_version` in build.zig.zon, and compare `builtin.zig_version` with it
+      in build.zig.
+  # `zig init` lists `.paths` explicitly and says to "list files required for compilation plus
+  # any license(s)" (lib/init/build.zig.zon:63-78). `""` packages the whole directory, and a list
+  # that misses a file the build reads breaks only consumers, as Zeptos's AGENTS.md records.
+  package-paths:
+    description: List each file and directory the package needs in `.paths` of build.zig.zon, not `""`.
