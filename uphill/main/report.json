@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "score": 98,
+  "score": 99,
   "categories": [
     {
       "name": "footprint",
@@ -51,7 +51,7 @@
       "title": "Speed",
       "subject": null,
       "description": null,
-      "score": 95,
+      "score": 98,
       "rounds": 5,
       "metrics": [
         {
@@ -60,9 +60,9 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 975000,
+          "value": 824000,
           "item": null,
-          "score": 90,
+          "score": 95,
           "target": 1000000,
           "default": 1000000,
           "note": null,
@@ -77,7 +77,7 @@
           "description": null,
           "kind": "time",
           "unit": "ns",
-          "value": 2044000,
+          "value": 1790000,
           "item": null,
           "score": 100,
           "target": 5000000,
@@ -26341,6 +26341,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "590ec69",
               "value": true,
               "target": null,
@@ -26630,12 +26636,6 @@
             },
             {
               "name": "caab031",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "582ab67",
               "value": true,
               "target": null,
               "note": null
@@ -26659,6 +26659,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "590ec69",
               "value": true,
               "target": null,
@@ -26948,12 +26954,6 @@
             },
             {
               "name": "caab031",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "582ab67",
               "value": true,
               "target": null,
               "note": null
@@ -26977,6 +26977,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "590ec69",
               "value": true,
               "target": null,
@@ -27266,12 +27272,6 @@
             },
             {
               "name": "caab031",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "582ab67",
               "value": true,
               "target": null,
               "note": null
@@ -27301,6 +27301,12 @@
               "note": "header must not be longer than 100 characters, current length is 109: feat: score the compared revision in comparison.scores and show main and PR gauges in the action comment (#8)"
             },
             {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "590ec69",
               "value": true,
               "target": null,
@@ -27584,12 +27590,6 @@
             },
             {
               "name": "caab031",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "582ab67",
               "value": true,
               "target": null,
               "note": null
@@ -27613,6 +27613,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "590ec69",
               "value": true,
               "target": null,
@@ -27902,12 +27908,6 @@
             },
             {
               "name": "caab031",
-              "value": true,
-              "target": null,
-              "note": null
-            },
-            {
-              "name": "582ab67",
               "value": true,
               "target": null,
               "note": null
@@ -27931,6 +27931,12 @@
           "rollup": null,
           "items": [
             {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
               "name": "590ec69",
               "value": true,
               "target": null,
@@ -28223,12 +28229,6 @@
               "value": true,
               "target": null,
               "note": null
-            },
-            {
-              "name": "582ab67",
-              "value": true,
-              "target": null,
-              "note": null
             }
           ]
         },
@@ -28248,6 +28248,12 @@
           "weight": 1,
           "rollup": null,
           "items": [
+            {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
+            },
             {
               "name": "590ec69",
               "value": true,
@@ -28541,12 +28547,6 @@
               "value": null,
               "target": null,
               "note": "no known verb form for the opening word: version"
-            },
-            {
-              "name": "582ab67",
-              "value": null,
-              "target": null,
-              "note": "no known verb form for the opening word: version"
             }
           ]
         },
@@ -28556,9 +28556,9 @@
           "description": "Add or edit a test source file in each `fix:` commit.",
           "kind": "check",
           "unit": null,
-          "value": 0.8,
+          "value": 0.8181818181818182,
           "item": null,
-          "score": 80,
+          "score": 82,
           "target": null,
           "default": null,
           "note": null,
@@ -28577,6 +28577,12 @@
               "value": false,
               "target": null,
               "note": "changes no test: fix: format pack uphill.yaml descriptions with oxfmt"
+            },
+            {
+              "name": "be346ef",
+              "value": true,
+              "target": null,
+              "note": null
             },
             {
               "name": "a70548c",
@@ -28674,6 +28680,16 @@
   ],
   "opportunities": [
     {
+      "category": "architecture",
+      "subject": null,
+      "metric": "dynamic-imports",
+      "item": null,
+      "items": 8,
+      "value": false,
+      "target": true,
+      "gain": 1
+    },
+    {
       "category": "commits",
       "subject": null,
       "metric": "fix-tests",
@@ -28689,16 +28705,6 @@
       "metric": "fix-tests",
       "item": "ee76cd9",
       "items": 1,
-      "value": false,
-      "target": true,
-      "gain": 1
-    },
-    {
-      "category": "architecture",
-      "subject": null,
-      "metric": "dynamic-imports",
-      "item": null,
-      "items": 8,
       "value": false,
       "target": true,
       "gain": 1
