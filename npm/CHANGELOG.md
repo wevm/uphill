@@ -1,5 +1,11 @@
 # uphill
 
+## 0.1.0
+
+### Minor Changes
+
+- 53ffa88: Added the `swift` and `zig` packs, which measure each language's conventions from Apple's Swift 6 migration guide, swift-format, the Zig style guide, TigerBeetle, Ghostty, and ZLS.
+
 ## 0.0.15
 
 ### Patch Changes
