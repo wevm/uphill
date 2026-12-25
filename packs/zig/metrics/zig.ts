@@ -337,7 +337,9 @@ for (const file of files) {
         ? []
         : ['the file does not start with a //! comment'],
   })
-  check('public-docs', { file, problems: undocumented(source, lineOf) })
+  // Test files expose helpers to other tests, not an API, so they need no doc comments.
+  if (!tests.test(file))
+    check('public-docs', { file, problems: undocumented(source, lineOf) })
 }
 
 if (!manifests.length) {

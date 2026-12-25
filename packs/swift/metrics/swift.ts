@@ -231,12 +231,12 @@ for (const [file, source] of lexed) {
   const test = tests.test(file)
   const matches = (pattern: RegExp) => [...code.matchAll(pattern)]
 
-  for (const metric of lintMetrics)
-    check(metric, {
-      file,
-      problems: fmt.failures.get(file)?.get(metric) ?? [],
-      unavailable: fmt.unavailable,
-    })
+  if (!fmt.unavailable)
+    for (const metric of lintMetrics)
+      check(metric, {
+        file,
+        problems: fmt.failures.get(file)?.get(metric) ?? [],
+      })
   if (test) {
     const xctest = /^\s*(?:@testable\s+)?import\s+XCTest\b/m.test(code)
     const needsXCTest = /\bXCUIApplication\b|\bmeasure\s*(?:\(|\{)/.test(code)
@@ -318,6 +318,11 @@ if (sources.length)
   })
 else
   emit('isolation-escapes', { note: 'no tracked Swift files', value: 'skip' })
+
+// Without swift-format, each metric skips once for the project, not once for each file.
+if (sources.length && fmt.unavailable)
+  for (const metric of lintMetrics)
+    emit(metric, { note: fmt.unavailable, value: 'skip' })
 
 if (!sources.some((file) => tests.test(file))) {
   emit('swift-testing', { note: 'no Swift test files', value: 'skip' })

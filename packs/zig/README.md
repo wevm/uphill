@@ -6,7 +6,7 @@ The pack measures Git-tracked Zig source and `build.zig.zon` manifests. Its rule
 
 ## Exemptions
 
-Tests, `build.zig`, and files that declare `pub fn main` may print with `std.debug.print` and use a global allocator. A file counts as a test when its path has a `test` or `tests` directory, and code counts as a test inside a `test` block. `extern` and `export` functions keep their C names.
+Tests, `build.zig`, and files that declare `pub fn main` may print with `std.debug.print` and use a global allocator. A file counts as a test when its path has a `test` or `tests` directory, and code counts as a test inside a `test` block. `extern` and `export` functions keep their C names. `public-docs` skips test files, whose `pub` declarations serve other tests.
 
 `naming` follows the style guide: camelCase functions and TitleCase types. TigerBeetle names functions in snake_case, so a project that follows it sets `naming: false`. The TigerStyle pack checks snake_case file names, which conflicts with `file-names` for files with top-level fields, so a project that runs both drops one of them.
 

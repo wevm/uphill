@@ -188,6 +188,13 @@ public let bare = 1
       'fail no ExistentialAny',
     )
     assert.equal(results.get('format-config'), 'fail no .swift-format file')
+    for (const metric of ['formatted', 'lint']) {
+      // swift-format runs on each file, or skips once for the project where it is missing.
+      const perFile = [...results.keys()].filter((key) =>
+        key.startsWith(`${metric} `),
+      )
+      assert.notEqual(results.has(metric), perFile.length > 0, metric)
+    }
   },
 )
 

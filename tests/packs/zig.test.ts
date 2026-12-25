@@ -126,6 +126,9 @@ pub fn wrap(callback: *const fn () anyerror!void) !void {
     try callback();
 }
 `,
+      'test/harness.zig': `//! Helpers that the tests share.
+pub fn start() void {}
+`,
       'src/main.zig': `//! The program.
 const std = @import("std");
 
@@ -193,6 +196,8 @@ pub fn main() void {
       'fail line 10: pub fn bare',
     )
     assert.equal(results.get('public-docs build.zig'), 'pass')
+    assert.equal(results.get('public-docs test/harness.zig'), undefined)
+    assert.equal(results.get('module-docs test/harness.zig'), 'pass')
 
     assert.equal(results.get('zig-version build.zig.zon'), 'pass')
     assert.equal(results.get('package-paths build.zig.zon'), 'pass')

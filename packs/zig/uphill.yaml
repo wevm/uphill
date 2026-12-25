@@ -77,8 +77,8 @@ documentation:
   # and ZLS show. The style guide asks for "assume" and "assert" in doc comments to name invariants.
   public-docs:
     description:
-      Document each `pub` declaration with a `///` comment. Re-exports, `main`, and `build`
-      need none.
+      Document each `pub` declaration with a `///` comment. Re-exports, `main`, `build`, and
+      test files need none.
 
 configuration:
   # `zig init` writes `.minimum_zig_version` (lib/init/build.zig.zon:28). Zig does not enforce
